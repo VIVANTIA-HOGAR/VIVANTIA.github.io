@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicar apartamento | Vivantia</title>
+<meta name="description" content="Publica tu apartamento en Vivantia y permite que más personas conozcan tu inmueble.">
+<style>
+.vivantia-wrap{--v-navy:#0F172A;--v-night:#0A1020;--v-soft:#F8FAFC;--v-accent:#10B981;--v-lamp:#FBBF24;--v-text:#334155;--v-line:#E2E8F0;
+font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--v-text);line-height:1.6;background:#fff;box-sizing:border-box;overflow-x:clip;font-size:16px;position:relative}
+.vivantia-wrap *,.vivantia-wrap *::before,.vivantia-wrap *::after{box-sizing:border-box}
+.vivantia-wrap a{text-decoration:none;color:inherit}
+.vivantia-wrap h1,.vivantia-wrap h2,.vivantia-wrap h3{font-family:Georgia,"Times New Roman",serif;color:var(--v-navy);line-height:1.2;margin:0 0 .6rem;font-weight:700}
+.vivantia-wrap p{margin:0 0 1rem}
+.vivantia-wrap ul,.vivantia-wrap ol{margin:0;padding:0;list-style:none}
+.vivantia-container{max-width:1080px;margin:0 auto;padding:0 20px}
+html{scroll-behavior:smooth}body{margin:0;background:#fff}
+.vivantia-topbar{position:sticky;top:0;z-index:60;background:#0A1020;border-bottom:1px solid #1E2A4A;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.vivantia-topbar .vivantia-brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.1em;color:#fff;display:flex;align-items:center;gap:9px}
+.vivantia-topbar .vivantia-brand::before{content:"";width:38px;height:27px;background:url(data:image/png;base64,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) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(16,185,129,.55))}
+.vivantia-topbar nav{display:flex;gap:18px;font-size:.92rem;font-weight:700}
+.vivantia-topbar nav a{color:#CBD5E1;padding:4px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.vivantia-topbar nav a:hover,.vivantia-topbar nav a[aria-current]{color:#fff;border-color:#10B981}
+@media (max-width:420px){.vivantia-topbar nav{gap:12px;font-size:.82rem}.vivantia-topbar .vivantia-brand{font-size:1.05rem}}
+
+.vivantia-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:1rem;background:var(--v-accent);color:var(--v-navy)!important;border:2px solid var(--v-accent);font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,color .25s;z-index:0;text-align:center}
+.vivantia-btn::before{content:"";position:absolute;inset:0;background:var(--v-navy);transform:translateY(101%);transition:transform .3s;z-index:-1}
+.vivantia-btn:hover,.vivantia-btn:focus-visible{color:#fff!important;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,185,129,.35)}
+.vivantia-btn:hover::before,.vivantia-btn:focus-visible::before{transform:translateY(0)}
+.vivantia-btn--wide{width:100%;padding:17px;font-size:1.1rem}
+.vivantia-btn--small{padding:10px 18px;font-size:.88rem;background:#fff;color:var(--v-navy)!important;border-color:var(--v-line)}
+.vivantia-btn--small::before{background:var(--v-soft)}
+.vivantia-btn--small:hover{color:var(--v-navy)!important;border-color:var(--v-accent);box-shadow:none}
+
+/* A. Presentación */
+.vivantia-hero{background:linear-gradient(180deg,rgba(10,16,32,.86),rgba(10,16,32,.97)),url("img/portada.jpg") center/cover,var(--v-night);color:#fff;padding:56px 0 0}
+.vivantia-hero h1{color:#fff;font-size:clamp(1.9rem,6.5vw,3.3rem);max-width:760px}
+.vivantia-hero p{color:#CBD5E1;font-size:1.1rem;max-width:600px}
+.vivantia-hero .vivantia-btn{margin-top:6px}
+.vivantia-skyline{display:flex;gap:10px;margin-top:36px;padding:0 20px;justify-content:center}
+.vivantia-skyline i{--d:1;display:block;flex:0 0 26px;height:34px;background:#1A2748;border:3px solid #2C3D6B;border-bottom:0;border-radius:4px 4px 0 0;animation:vivantia-on 14s calc(var(--d)*1s) infinite backwards}
+.vivantia-skyline i:nth-child(2n){--d:4}.vivantia-skyline i:nth-child(3n){--d:7}.vivantia-skyline i:nth-child(5n){--d:10}.vivantia-skyline i:nth-child(7n){--d:2}
+@keyframes vivantia-on{0%{background:#1A2748}4%,82%{background:linear-gradient(#FEF3C7,#FBBF24);box-shadow:0 0 14px rgba(251,191,36,.55)}88%,100%{background:#1A2748;box-shadow:none}}
+
+.vivantia-section{padding:56px 0}
+.vivantia-section--soft{background:var(--v-soft)}
+.vivantia-title{font-size:clamp(1.5rem,5vw,2.2rem);padding-left:16px;border-left:6px solid var(--v-accent);margin-bottom:26px}
+
+/* B. Precio */
+.vivantia-price{background:var(--v-navy);color:#CBD5E1;border-radius:24px;padding:38px 26px;text-align:center;max-width:620px;margin:0 auto;position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.25)}
+.vivantia-price::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),transparent 70%)}
+.vivantia-price h2{color:var(--v-accent);font-size:1.05rem;letter-spacing:.14em;font-family:"Trebuchet MS",Arial,sans-serif}
+.vivantia-price strong{display:block;font-family:Georgia,serif;font-size:clamp(2.8rem,12vw,4.2rem);color:#fff;line-height:1.1;margin:6px 0 12px}
+.vivantia-price p{margin:0 0 .4rem;position:relative;z-index:1}
+.vivantia-price p:first-of-type{color:#fff;font-weight:700;font-size:1.1rem}
+
+/* D. Proceso */
+.vivantia-steps{counter-reset:paso;display:grid;grid-template-columns:1fr;gap:14px}
+.vivantia-steps li{counter-increment:paso;position:relative;background:#fff;border:1px solid var(--v-line);border-radius:16px;padding:18px 18px 18px 74px;min-height:78px;display:flex;align-items:center;transition:transform .25s,background .25s,color .25s;font-weight:700;color:var(--v-navy)}
+.vivantia-steps li::before{content:counter(paso);position:absolute;left:18px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:var(--v-navy);color:#fff;font-family:Georgia,serif;text-align:center;line-height:40px;transition:background .25s,color .25s}
+.vivantia-steps li:hover{transform:translateX(6px);background:var(--v-navy);color:#fff}
+.vivantia-steps li:hover::before{background:var(--v-accent);color:var(--v-navy)}
+
+/* C. Formulario */
+.vivantia-form{background:#fff;border:1px solid var(--v-line);border-radius:24px;padding:26px 20px;box-shadow:0 12px 30px rgba(15,23,42,.1);max-width:820px;margin:0 auto}
+.vivantia-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.vivantia-field label,.vivantia-field legend{display:block;font-size:.88rem;font-weight:700;color:var(--v-navy);margin-bottom:6px;padding:0}
+.vivantia-field input[type=text],.vivantia-field input[type=tel],.vivantia-field input[type=number],.vivantia-field select,.vivantia-field textarea{width:100%;padding:14px;border:2px solid var(--v-line);border-radius:12px;font-size:1rem;font-family:inherit;background:#fff;color:var(--v-text);transition:border-color .2s,box-shadow .2s}
+.vivantia-field textarea{min-height:130px;resize:vertical}
+.vivantia-field input:hover,.vivantia-field select:hover,.vivantia-field textarea:hover{border-color:#94A3B8}
+.vivantia-field input:focus,.vivantia-field select:focus,.vivantia-field textarea:focus{outline:none;border-color:var(--v-accent);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+.vivantia-field input:user-invalid,.vivantia-field select:user-invalid,.vivantia-field textarea:user-invalid{border-color:#EF4444}
+.vivantia-field small{display:block;color:#64748B;font-size:.8rem;margin-top:4px}
+.vivantia-field--full{grid-column:1/-1}
+.vivantia-choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;margin:0;padding:0}
+.vivantia-choice input{position:absolute;opacity:0}
+.vivantia-choice label{margin:0;text-align:center;padding:14px;border:2px solid var(--v-line);border-radius:12px;cursor:pointer;font-weight:700;transition:all .2s}
+.vivantia-choice label:hover{border-color:var(--v-accent)}
+.vivantia-choice input:checked+label{background:var(--v-navy);color:#fff;border-color:var(--v-navy);box-shadow:0 8px 18px rgba(15,23,42,.25)}
+.vivantia-choice input:focus-visible+label{outline:3px solid var(--v-accent);outline-offset:2px}
+.vivantia-drop{display:block;border:2px dashed #94A3B8;border-radius:14px;padding:22px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s;font-weight:700;color:var(--v-navy)}
+.vivantia-drop:hover{background:#ECFDF5;border-color:var(--v-accent)}
+.vivantia-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.vivantia-drop:focus-within{outline:3px solid var(--v-accent);outline-offset:2px}
+.vivantia-previews{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.vivantia-previews img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;animation:vivantia-pop .3s}
+@keyframes vivantia-pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.vivantia-submit-note{font-size:.85rem;color:#64748B;margin:12px 0 0;text-align:center}
+.vivantia-fallback{text-align:center;margin-top:14px;font-size:.92rem}
+.vivantia-fallback a{color:#059669;font-weight:700;text-decoration:underline}
+
+/* E. Medios de pago */
+.vivantia-pay{display:grid;grid-template-columns:1fr;gap:18px;max-width:720px;margin:0 auto}
+.vivantia-paycard{background:#fff;border:2px solid var(--v-line);border-radius:20px;padding:24px;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+.vivantia-paycard:hover{transform:translateY(-5px);border-color:var(--v-accent);box-shadow:0 14px 30px rgba(15,23,42,.12)}
+.vivantia-paycard h3{font-size:1.4rem}
+.vivantia-paycard b{display:block;font-family:Georgia,serif;font-size:1.6rem;color:var(--v-navy);letter-spacing:.04em;margin-bottom:12px}
+.vivantia-paynote{text-align:center;margin:20px auto 0;max-width:620px;font-size:.92rem;color:#64748B}
+
+.vivantia-footer{background:var(--v-night);color:#CBD5E1;padding:44px 0 26px}
+.vivantia-footer-brand{font-family:Georgia,serif;font-size:clamp(2.6rem,14vw,5.5rem);font-weight:700;letter-spacing:.04em;line-height:1;color:transparent;-webkit-text-stroke:2px #243455;margin-bottom:22px;transition:-webkit-text-stroke-color .4s}
+.vivantia-footer-brand:hover{-webkit-text-stroke-color:var(--v-accent)}
+.vivantia-footer-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.vivantia-footer h4{color:#fff;margin:0 0 .5rem;font-size:1rem}
+.vivantia-footer ul{margin:0;padding:0;list-style:none}
+.vivantia-footer li{padding:4px 0}
+.vivantia-footer li a{display:inline-block;transition:color .2s,transform .2s}
+.vivantia-footer li a:hover{color:var(--v-accent);transform:translateX(6px)}
+.vivantia-footer p{margin:0 0 .5rem}
+@media (prefers-reduced-motion:reduce){.vivantia-wrap *{animation:none!important;transition:none!important}}
+@media (min-width:700px){
+.vivantia-grid{grid-template-columns:1fr 1fr}
+.vivantia-steps{grid-template-columns:1fr 1fr}
+.vivantia-pay{grid-template-columns:1fr 1fr}
+.vivantia-form{padding:38px}
+.vivantia-section{padding:76px 0}
+.vivantia-footer-grid{grid-template-columns:2fr 1fr 1fr}
+}
+@media (max-width:480px){.vivantia-topbar{flex-wrap:wrap;gap:6px}.vivantia-topbar nav{width:100%;justify-content:space-between;font-size:.8rem}}
+</style>
+</head>
+<body>
+<!-- ============ VIVANTIA · PÁGINA 4: PUBLICAR APARTAMENTO ============ -->
+<div class="vivantia-wrap">
+
+<div class="vivantia-topbar">
+  <a class="vivantia-brand" href="index.html">VIVANTIA</a>
+  <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="apartamentos.html">Apartamentos</a><a href="publicar.html" aria-current="page">Publicar</a><a href="sobre-nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+</div>
+
+<main>
+<!-- ========== A. PRESENTACIÓN DEL SERVICIO ========== -->
+<header class="vivantia-hero">
+  <div class="vivantia-container">
+    <h1>Publica tu apartamento en Vivantia y permite que más personas conozcan tu inmueble</h1>
+    <p>Muestra tu apartamento con fotos, precio y contacto directo por WhatsApp, sin intermediarios.</p>
+    <a class="vivantia-btn" href="#formulario">Quiero publicar mi apartamento</a>
+  </div>
+  <div class="vivantia-skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<!-- ========== B. PRECIO DE PUBLICACIÓN ========== -->
+<section class="vivantia-section vivantia-section--soft">
+  <div class="vivantia-container">
+    <div class="vivantia-price">
+      <h2>PRECIO DE PUBLICACIÓN</h2>
+      <strong>$20.000 COP</strong>
+      <p>Publicación durante 30 días.</p>
+      <p>Extensión gratuita si no se vende o arrienda de 7 días</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== D. PROCESO DE PUBLICACIÓN ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container">
+    <h2 class="vivantia-title">Proceso de publicación</h2>
+    <ol class="vivantia-steps">
+      <li>El propietario envía sus datos.</li>
+      <li>Vivantia recibe la información.</li>
+      <li>Se revisan los datos y fotografías.</li>
+      <li>Se realiza el pago.</li>
+      <li>Se crea la ficha del apartamento.</li>
+      <li>Se publica en la página web.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== C. FORMULARIO DE PUBLICACIÓN ========== -->
+<section class="vivantia-section vivantia-section--soft" id="formulario">
+  <div class="vivantia-container">
+    <h2 class="vivantia-title">Formulario de publicación</h2>
+    <form class="vivantia-form" id="vivantia-form" action="#" method="get">
+      <div class="vivantia-grid">
+        <div class="vivantia-field"><label for="vivantia-nombre">1. Nombre del propietario</label>
+          <input type="text" id="vivantia-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre completo" required></div>
+        <div class="vivantia-field"><label for="vivantia-tel">2. Número de teléfono</label>
+          <input type="tel" id="vivantia-tel" name="telefono" autocomplete="tel" inputmode="numeric" pattern="[0-9 +]{7,15}" placeholder="Ej: 3001234567" required></div>
+        <div class="vivantia-field"><label for="vivantia-wa">3. Número de WhatsApp</label>
+          <input type="tel" id="vivantia-wa" name="whatsapp" inputmode="numeric" pattern="[0-9 +]{7,15}" placeholder="El número que verán los interesados" required>
+          <small>A este número te escribirán las personas interesadas.</small></div>
+        <div class="vivantia-field"><fieldset class="vivantia-choice" style="margin-top:0"><legend style="margin-bottom:6px;font-weight:700;color:#0F172A;font-size:.88rem">4. Tipo de operación</legend>
+          <input type="radio" name="operacion" id="vivantia-arr" value="Arriendo" checked><label for="vivantia-arr">Arriendo</label>
+          <input type="radio" name="operacion" id="vivantia-ven" value="Venta"><label for="vivantia-ven">Venta</label></fieldset></div>
+        <div class="vivantia-field"><label for="vivantia-precio">5. Precio del apartamento (COP)</label>
+          <input type="number" id="vivantia-precio" name="precio" min="1" step="1" inputmode="numeric" placeholder="Ej: 900000" required></div>
+        <div class="vivantia-field"><label for="vivantia-ubic">6. Ubicación</label>
+          <input type="text" id="vivantia-ubic" name="ubicacion" placeholder="Municipio y barrio o sector. Ej: Soacha, Ciudad Verde" required></div>
+        <div class="vivantia-field"><label for="vivantia-hab">7. Número de habitaciones</label>
+          <select id="vivantia-hab" name="habitaciones" required><option value="" disabled selected>Selecciona</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 o más</option></select></div>
+        <div class="vivantia-field"><label for="vivantia-ban">8. Número de baños</label>
+          <select id="vivantia-ban" name="banos" required><option value="" disabled selected>Selecciona</option><option>1</option><option>2</option><option>3</option><option>4 o más</option></select></div>
+        <div class="vivantia-field vivantia-field--full"><label for="vivantia-desc">9. Descripción del inmueble</label>
+          <textarea id="vivantia-desc" name="descripcion" placeholder="Cuéntanos las características: piso, área, estado, cocina, parqueadero, conjunto, etc." required></textarea></div>
+        <div class="vivantia-field vivantia-field--full"><label for="vivantia-fotos">10. Fotografías del apartamento</label>
+          <label class="vivantia-drop" for="vivantia-fotos">📷 Toca aquí para elegir tus fotos
+            <input type="file" id="vivantia-fotos" name="fotos" accept="image/*" multiple></label>
+          <div class="vivantia-previews" id="vivantia-previews"></div>
+          <small>Se muestran para que las revises. Al enviar, se abre WhatsApp y allí adjuntas las fotos en la conversación con Vivantia.</small></div>
+      </div>
+      <div style="margin-top:22px"><button class="vivantia-btn vivantia-btn--wide" type="submit">Enviar mis datos por WhatsApp</button></div>
+      <p class="vivantia-submit-note">Se abrirá WhatsApp con tus datos ya escritos. Solo debes presionar enviar y adjuntar las fotos.</p>
+      <p class="vivantia-fallback">¿Prefieres escribirnos directamente? <a href="https://wa.me/573103274017?text=Hola%20Vivantia%2C%20quiero%20publicar%20mi%20apartamento." target="_blank" rel="noopener">Abrir WhatsApp de Vivantia</a></p>
+    </form>
+  </div>
+</section>
+
+<!-- ========== E. MEDIOS DE PAGO ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container">
+    <h2 class="vivantia-title">Medios de pago</h2>
+    <div class="vivantia-pay">
+      <div class="vivantia-paycard"><h3>Nequi</h3><b>311 886 9177</b><button type="button" class="vivantia-btn vivantia-btn--small" data-copiar="3118869177">Copiar número</button></div>
+      <div class="vivantia-paycard"><h3>Daviplata</h3><b>311 886 9177</b><button type="button" class="vivantia-btn vivantia-btn--small" data-copiar="3118869177">Copiar número</button></div>
+    </div>
+    <p class="vivantia-paynote">El pago se realiza una vez revisados tus datos y fotografías. Vivantia te confirmará por WhatsApp cuándo hacerlo.</p>
+  </div>
+</section>
+</main>
+
+<footer class="vivantia-footer">
+  <div class="vivantia-container">
+    <div class="vivantia-footer-brand">VIVANTIA</div>
+    <div class="vivantia-footer-grid">
+      <div><p>Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.</p></div>
+      <div><h4>Más información</h4><ul><li><a href="https://wa.me/573103274017" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:vivantiatuhogar@gmail.com">Correo electrónico</a></li><li><a href="#">Instagram</a></li></ul></div>
+      <div><h4>Derechos</h4><p>© 2026 Vivantia. Todos los derechos reservados</p></div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<!-- Este pequeño script arma el mensaje de WhatsApp con los datos del formulario, muestra las fotos elegidas y copia los números de pago. -->
+<script>
+(function(){
+  var NUMERO_VIVANTIA="573103274017";
+  var form=document.getElementById("vivantia-form");
+  var fotos=document.getElementById("vivantia-fotos");
+  var prev=document.getElementById("vivantia-previews");
+
+  fotos.addEventListener("change",function(){
+    prev.innerHTML="";
+    Array.prototype.slice.call(fotos.files,0,8).forEach(function(f){
+      var img=document.createElement("img");
+      img.src=URL.createObjectURL(f);
+      img.alt="Foto seleccionada";
+      prev.appendChild(img);
+    });
+  });
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(form);
+    var precio=Number(d.get("precio")).toLocaleString("es-CO");
+    var n=fotos.files.length;
+    var msg="Hola Vivantia, quiero publicar mi apartamento.\n\n"+
+      "*Propietario:* "+d.get("nombre")+"\n"+
+      "*Teléfono:* "+d.get("telefono")+"\n"+
+      "*WhatsApp:* "+d.get("whatsapp")+"\n"+
+      "*Operación:* "+d.get("operacion")+"\n"+
+      "*Precio:* $"+precio+" COP\n"+
+      "*Ubicación:* "+d.get("ubicacion")+"\n"+
+      "*Habitaciones:* "+d.get("habitaciones")+"\n"+
+      "*Baños:* "+d.get("banos")+"\n"+
+      "*Descripción:* "+d.get("descripcion")+"\n"+
+      "*Fotografías:* "+(n?n+" (las envío a continuación en este chat)":"las envío a continuación en este chat");
+    window.open("https://wa.me/"+NUMERO_VIVANTIA+"?text="+encodeURIComponent(msg),"_blank");
+  });
+
+  document.querySelectorAll("[data-copiar]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=b.getAttribute("data-copiar"),o=b.textContent;
+      function ok(){b.textContent="¡Copiado!";setTimeout(function(){b.textContent=o},1800)}
+      if(navigator.clipboard){navigator.clipboard.writeText(t).then(ok)}else{ok()}
+    });
+  });
+})();
+</script>
+</body>
+</html>

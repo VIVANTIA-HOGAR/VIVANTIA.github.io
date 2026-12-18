@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle del apartamento | Vivantia</title>
+<meta name="description" content="Conoce los detalles del apartamento y contacta directamente al propietario por WhatsApp.">
+<style>
+.vivantia-wrap{--v-navy:#0F172A;--v-night:#0A1020;--v-soft:#F8FAFC;--v-accent:#10B981;--v-lamp:#FBBF24;--v-text:#334155;--v-line:#E2E8F0;
+font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--v-text);line-height:1.6;background:#fff;box-sizing:border-box;overflow-x:clip;font-size:16px;position:relative}
+.vivantia-wrap *,.vivantia-wrap *::before,.vivantia-wrap *::after{box-sizing:border-box}
+.vivantia-wrap a{text-decoration:none;color:inherit}
+.vivantia-wrap h1,.vivantia-wrap h2,.vivantia-wrap h3{font-family:Georgia,"Times New Roman",serif;color:var(--v-navy);line-height:1.2;margin:0 0 .6rem;font-weight:700}
+.vivantia-wrap p{margin:0 0 1rem}
+.vivantia-wrap ul{margin:0;padding:0;list-style:none}
+.vivantia-container{max-width:1080px;margin:0 auto;padding:0 20px}
+html{scroll-behavior:smooth}body{margin:0;background:#fff}
+.vivantia-topbar{position:sticky;top:0;z-index:60;background:#0A1020;border-bottom:1px solid #1E2A4A;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.vivantia-topbar .vivantia-brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.1em;color:#fff;display:flex;align-items:center;gap:9px}
+.vivantia-topbar .vivantia-brand::before{content:"";width:38px;height:27px;background:url(data:image/png;base64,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) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(16,185,129,.55))}
+.vivantia-topbar nav{display:flex;gap:18px;font-size:.92rem;font-weight:700}
+.vivantia-topbar nav a{color:#CBD5E1;padding:4px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.vivantia-topbar nav a:hover,.vivantia-topbar nav a[aria-current]{color:#fff;border-color:#10B981}
+@media (max-width:420px){.vivantia-topbar nav{gap:12px;font-size:.82rem}.vivantia-topbar .vivantia-brand{font-size:1.05rem}}
+
+.vivantia-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:1rem;background:var(--v-accent);color:var(--v-navy)!important;border:2px solid var(--v-accent);font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,color .25s;z-index:0;text-align:center}
+.vivantia-btn::before{content:"";position:absolute;inset:0;background:var(--v-navy);transform:translateY(101%);transition:transform .3s;z-index:-1}
+.vivantia-btn:hover,.vivantia-btn:focus-visible{color:#fff!important;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,185,129,.35)}
+.vivantia-btn:hover::before,.vivantia-btn:focus-visible::before{transform:translateY(0)}
+.vivantia-btn--line{background:#fff;color:var(--v-navy)!important;border-color:var(--v-line)}
+.vivantia-btn--line::before{background:var(--v-soft)}
+.vivantia-btn--line:hover{color:var(--v-navy)!important;box-shadow:none;border-color:var(--v-navy)}
+.vivantia-btn--wide{width:100%}
+
+.vivantia-page{background:var(--v-soft);padding:22px 0 90px}
+.vivantia-back{display:inline-block;font-weight:700;color:var(--v-navy);margin-bottom:16px;transition:transform .2s}
+.vivantia-back:hover{transform:translateX(-5px);color:#059669}
+.vivantia-layout{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+
+/* Galería sin JavaScript */
+.vivantia-gallery input{position:absolute;opacity:0;pointer-events:none}
+.vivantia-stage{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#CBD5E1;box-shadow:0 12px 30px rgba(15,23,42,.15)}
+.vivantia-slide{position:absolute;inset:0;display:none;background:var(--img,none) center/cover,linear-gradient(135deg,#CBD5E1,#94A3B8);animation:vivantia-fade .45s}
+@keyframes vivantia-fade{from{opacity:0}to{opacity:1}}
+.vivantia-slide .vivantia-prev,.vivantia-slide .vivantia-next{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:var(--v-navy);cursor:pointer;transition:transform .2s,background .2s}
+.vivantia-slide .vivantia-prev{left:12px}.vivantia-slide .vivantia-next{right:12px}
+.vivantia-slide .vivantia-prev:hover,.vivantia-slide .vivantia-next:hover{background:var(--v-accent);transform:scale(1.1)}
+.vivantia-demo{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:.75rem;background:rgba(255,255,255,.92);padding:3px 11px;border-radius:999px;color:var(--v-navy);z-index:2}
+.vivantia-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.vivantia-thumbs label{aspect-ratio:4/3;border-radius:12px;cursor:pointer;background:var(--img,none) center/cover,linear-gradient(135deg,#CBD5E1,#94A3B8);border:3px solid transparent;opacity:.65;transition:opacity .2s,border-color .2s,transform .2s}
+.vivantia-thumbs label:hover{opacity:1;transform:translateY(-3px)}
+
+.vivantia-info{background:#fff;border:1px solid var(--v-line);border-radius:22px;padding:26px 22px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.vivantia-tag{display:inline-block;background:var(--v-navy);color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:999px;margin-bottom:12px}
+.vivantia-tag--venta{background:var(--v-accent);color:#053B2A}
+.vivantia-info h1{font-size:clamp(1.6rem,5vw,2.2rem)}
+.vivantia-price{font-family:Georgia,serif;font-size:2.1rem;font-weight:700;color:var(--v-navy);margin-bottom:.2rem}
+.vivantia-price small{font-family:"Trebuchet MS",Arial,sans-serif;font-size:1rem;font-weight:400;color:#64748B}
+.vivantia-where{font-weight:700;margin-bottom:18px}
+.vivantia-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.vivantia-spec{background:var(--v-soft);border:1px solid var(--v-line);border-radius:14px;padding:12px 14px;transition:border-color .2s,transform .2s}
+.vivantia-spec:hover{border-color:var(--v-accent);transform:translateY(-3px)}
+.vivantia-spec span{display:block;font-size:.78rem;color:#64748B}
+.vivantia-spec b{font-size:1.05rem;color:var(--v-navy)}
+.vivantia-contact{background:var(--v-navy);color:#CBD5E1;border-radius:18px;padding:20px;margin-top:6px}
+.vivantia-contact strong{display:block;color:#fff;margin-bottom:2px}
+.vivantia-contact small{display:block;margin-bottom:14px;color:#94A3B8}
+.vivantia-contact .vivantia-btn{width:100%;animation:vivantia-pulse 2.2s infinite}
+@keyframes vivantia-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}100%{box-shadow:0 0 0 16px rgba(16,185,129,0)}}
+.vivantia-desc{background:#fff;border:1px solid var(--v-line);border-radius:22px;padding:26px 22px;margin-top:24px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.vivantia-desc h2{font-size:1.4rem;border-left:5px solid var(--v-accent);padding-left:12px}
+.vivantia-features{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:14px 0}
+.vivantia-features li{padding:6px 0}
+.vivantia-note{font-size:.82rem;color:#64748B;margin:12px 0 0}
+.vivantia-bar{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--v-line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -8px 24px rgba(15,23,42,.12)}
+.vivantia-bar b{font-family:Georgia,serif;color:var(--v-navy);font-size:1.1rem}
+.vivantia-bar .vivantia-btn{padding:12px 20px;font-size:.95rem}
+.vivantia-footer{background:var(--v-night);color:#CBD5E1;padding:36px 0 96px;text-align:center}
+.vivantia-footer b{font-family:Georgia,serif;font-size:1.6rem;letter-spacing:.1em;color:#fff;display:block;margin-bottom:6px}
+.vivantia-footer p{margin:0 0 .4rem}
+@media (prefers-reduced-motion:reduce){.vivantia-wrap *{animation:none!important;transition:none!important}}
+@media (min-width:900px){
+.vivantia-layout{grid-template-columns:1.35fr 1fr;gap:30px}
+.vivantia-side{position:sticky;top:76px}
+.vivantia-bar{display:none}
+.vivantia-footer{padding-bottom:36px}
+.vivantia-page{padding-bottom:60px}
+}
+
+.vivantia-gallery input:nth-of-type(1):checked~.vivantia-stage .vivantia-slide:nth-child(1),.vivantia-gallery input:nth-of-type(2):checked~.vivantia-stage .vivantia-slide:nth-child(2),.vivantia-gallery input:nth-of-type(3):checked~.vivantia-stage .vivantia-slide:nth-child(3),.vivantia-gallery input:nth-of-type(4):checked~.vivantia-stage .vivantia-slide:nth-child(4){display:block}
+.vivantia-gallery input:nth-of-type(1):checked~.vivantia-thumbs label:nth-child(1),.vivantia-gallery input:nth-of-type(2):checked~.vivantia-thumbs label:nth-child(2),.vivantia-gallery input:nth-of-type(3):checked~.vivantia-thumbs label:nth-child(3),.vivantia-gallery input:nth-of-type(4):checked~.vivantia-thumbs label:nth-child(4){opacity:1;border-color:var(--v-accent)}
+/* Un solo archivo para todos los apartamentos: se muestra el que indica la dirección (#apto-1, #apto-2...) */
+.vivantia-apt{display:none;scroll-margin-top:70px}
+.vivantia-apt:target{display:block}
+.vivantia-apts:not(:has(.vivantia-apt:target)) .vivantia-apt:first-child{display:block}
+@media (max-width:480px){.vivantia-topbar{flex-wrap:wrap;gap:6px}.vivantia-topbar nav{width:100%;justify-content:space-between;font-size:.8rem}}
+</style>
+</head>
+<body>
+<!-- ============ VIVANTIA · PÁGINA 3: DETALLE DEL APARTAMENTO (un solo archivo para todos) ============
+     Se abre así: detalle.html#apto-1, detalle.html#apto-2, ... Cada apartamento tiene su propio WhatsApp. -->
+<div class="vivantia-wrap">
+
+<div class="vivantia-topbar">
+  <a class="vivantia-brand" href="index.html">VIVANTIA</a>
+  <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="apartamentos.html" aria-current="page">Apartamentos</a><a href="publicar.html">Publicar</a><a href="sobre-nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+</div>
+
+<main class="vivantia-page vivantia-apts">
+
+<!-- ################ APARTAMENTO 1: Apartamento luminoso con balcón ################ -->
+<article class="vivantia-apt" id="apto-1">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg1" id="vivantia-g1-1" checked><input type="radio" name="vg1" id="vivantia-g1-2"><input type="radio" name="vg1" id="vivantia-g1-3"><input type="radio" name="vg1" id="vivantia-g1-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-1-1.jpg')"><label class="vivantia-prev" for="vivantia-g1-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g1-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-1-2.jpg')"><label class="vivantia-prev" for="vivantia-g1-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g1-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-1-3.jpg')"><label class="vivantia-prev" for="vivantia-g1-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g1-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-1-4.jpg')"><label class="vivantia-prev" for="vivantia-g1-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g1-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g1-1" style="--img:url('img/apto-1-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g1-2" style="--img:url('img/apto-1-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g1-3" style="--img:url('img/apto-1-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g1-4" style="--img:url('img/apto-1-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartamento de tres habitaciones con mucha luz natural y balcón con vista al conjunto. Cocina semi integral, zona de ropas y salón comedor amplio. Ideal para una familia que busca comodidad cerca de transporte y comercio.</p>
+          <ul class="vivantia-features"><li>✅ Piso 5 con ascensor</li><li>✅ Cocina semi integral</li><li>✅ Balcón</li><li>✅ Zona de ropas</li><li>📐 Área aproximada: 62 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <h1>Apartamento luminoso con balcón</h1>
+          <div class="vivantia-price">$1.200.000<small> / mes</small></div>
+          <p class="vivantia-where">📍 Ciudad Verde, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Arriendo</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 3 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 2 baños</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>Ciudad Verde</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 1: cambia 57NUMERO_PROPIETARIO_1 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_1?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20luminoso%20con%20balc%C3%B3n%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$1.200.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_1?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20luminoso%20con%20balc%C3%B3n%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 2: Apartamento cómodo cerca al parque ################ -->
+<article class="vivantia-apt" id="apto-2">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg2" id="vivantia-g2-1" checked><input type="radio" name="vg2" id="vivantia-g2-2"><input type="radio" name="vg2" id="vivantia-g2-3"><input type="radio" name="vg2" id="vivantia-g2-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-2-1.jpg')"><label class="vivantia-prev" for="vivantia-g2-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g2-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-2-2.jpg')"><label class="vivantia-prev" for="vivantia-g2-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g2-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-2-3.jpg')"><label class="vivantia-prev" for="vivantia-g2-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g2-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-2-4.jpg')"><label class="vivantia-prev" for="vivantia-g2-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g2-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g2-1" style="--img:url('img/apto-2-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g2-2" style="--img:url('img/apto-2-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g2-3" style="--img:url('img/apto-2-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g2-4" style="--img:url('img/apto-2-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartamento de dos habitaciones en un sector tranquilo y cerca de parques. Bien ventilado, con cocina abierta y buena iluminación. Perfecto para una pareja o una familia pequeña.</p>
+          <ul class="vivantia-features"><li>✅ Cerca a parque</li><li>✅ Cocina abierta</li><li>✅ Buena ventilación</li><li>✅ Portería</li><li>📐 Área aproximada: 48 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <h1>Apartamento cómodo cerca al parque</h1>
+          <div class="vivantia-price">$850.000<small> / mes</small></div>
+          <p class="vivantia-where">📍 San Mateo, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Arriendo</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 2 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 1 baño</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>San Mateo</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 2: cambia 57NUMERO_PROPIETARIO_2 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_2?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20c%C3%B3modo%20cerca%20al%20parque%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$850.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_2?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20c%C3%B3modo%20cerca%20al%20parque%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 3: Apartaestudio práctico y moderno ################ -->
+<article class="vivantia-apt" id="apto-3">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg3" id="vivantia-g3-1" checked><input type="radio" name="vg3" id="vivantia-g3-2"><input type="radio" name="vg3" id="vivantia-g3-3"><input type="radio" name="vg3" id="vivantia-g3-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-3-1.jpg')"><label class="vivantia-prev" for="vivantia-g3-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g3-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-3-2.jpg')"><label class="vivantia-prev" for="vivantia-g3-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g3-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-3-3.jpg')"><label class="vivantia-prev" for="vivantia-g3-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g3-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-3-4.jpg')"><label class="vivantia-prev" for="vivantia-g3-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g3-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g3-1" style="--img:url('img/apto-3-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g3-2" style="--img:url('img/apto-3-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g3-3" style="--img:url('img/apto-3-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g3-4" style="--img:url('img/apto-3-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartaestudio de una habitación, con espacios bien aprovechados y acabados modernos. Una opción económica para una persona que quiere independencia y buena ubicación.</p>
+          <ul class="vivantia-features"><li>✅ Acabados modernos</li><li>✅ Cocina integral</li><li>✅ Ideal para una persona</li><li>✅ Cerca a transporte</li><li>📐 Área aproximada: 30 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <h1>Apartaestudio práctico y moderno</h1>
+          <div class="vivantia-price">$450.000<small> / mes</small></div>
+          <p class="vivantia-where">📍 Compartir, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Arriendo</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 1 habitación</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 1 baño</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>Compartir</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 3: cambia 57NUMERO_PROPIETARIO_3 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_3?text=Hola%2C%20vi%20el%20apartamento%20%22Apartaestudio%20pr%C3%A1ctico%20y%20moderno%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$450.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_3?text=Hola%2C%20vi%20el%20apartamento%20%22Apartaestudio%20pr%C3%A1ctico%20y%20moderno%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 4: Apartamento amplio para familia ################ -->
+<article class="vivantia-apt" id="apto-4">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg4" id="vivantia-g4-1" checked><input type="radio" name="vg4" id="vivantia-g4-2"><input type="radio" name="vg4" id="vivantia-g4-3"><input type="radio" name="vg4" id="vivantia-g4-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-4-1.jpg')"><label class="vivantia-prev" for="vivantia-g4-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g4-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-4-2.jpg')"><label class="vivantia-prev" for="vivantia-g4-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g4-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-4-3.jpg')"><label class="vivantia-prev" for="vivantia-g4-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g4-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-4-4.jpg')"><label class="vivantia-prev" for="vivantia-g4-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g4-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g4-1" style="--img:url('img/apto-4-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g4-2" style="--img:url('img/apto-4-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g4-3" style="--img:url('img/apto-4-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g4-4" style="--img:url('img/apto-4-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Amplio apartamento de cuatro habitaciones con sala comedor grande, dos baños y zona de ropas independiente. Espacio de sobra para una familia numerosa.</p>
+          <ul class="vivantia-features"><li>✅ 4 habitaciones</li><li>✅ 2 baños</li><li>✅ Zona de ropas independiente</li><li>✅ Conjunto cerrado</li><li>📐 Área aproximada: 78 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <h1>Apartamento amplio para familia</h1>
+          <div class="vivantia-price">$1.600.000<small> / mes</small></div>
+          <p class="vivantia-where">📍 Terreros, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Arriendo</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 4 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 2 baños</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>Terreros</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 4: cambia 57NUMERO_PROPIETARIO_4 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_4?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20amplio%20para%20familia%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$1.600.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_4?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20amplio%20para%20familia%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 5: Apartamento en conjunto cerrado ################ -->
+<article class="vivantia-apt" id="apto-5">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg5" id="vivantia-g5-1" checked><input type="radio" name="vg5" id="vivantia-g5-2"><input type="radio" name="vg5" id="vivantia-g5-3"><input type="radio" name="vg5" id="vivantia-g5-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-5-1.jpg')"><label class="vivantia-prev" for="vivantia-g5-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g5-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-5-2.jpg')"><label class="vivantia-prev" for="vivantia-g5-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g5-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-5-3.jpg')"><label class="vivantia-prev" for="vivantia-g5-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g5-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-5-4.jpg')"><label class="vivantia-prev" for="vivantia-g5-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g5-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g5-1" style="--img:url('img/apto-5-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g5-2" style="--img:url('img/apto-5-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g5-3" style="--img:url('img/apto-5-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g5-4" style="--img:url('img/apto-5-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartamento de tres habitaciones en conjunto cerrado con zonas comunes y vigilancia. Distribución cómoda y buena iluminación, listo para habitar.</p>
+          <ul class="vivantia-features"><li>✅ Conjunto cerrado</li><li>✅ Zonas comunes</li><li>✅ Vigilancia</li><li>✅ Listo para habitar</li><li>📐 Área aproximada: 64 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <h1>Apartamento en conjunto cerrado</h1>
+          <div class="vivantia-price">$230.000.000</div>
+          <p class="vivantia-where">📍 Ciudad Verde, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Venta</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 3 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 2 baños</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>Ciudad Verde</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 5: cambia 57NUMERO_PROPIETARIO_5 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_5?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20en%20conjunto%20cerrado%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$230.000.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_5?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20en%20conjunto%20cerrado%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 6: Apartamento remodelado en piso alto ################ -->
+<article class="vivantia-apt" id="apto-6">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg6" id="vivantia-g6-1" checked><input type="radio" name="vg6" id="vivantia-g6-2"><input type="radio" name="vg6" id="vivantia-g6-3"><input type="radio" name="vg6" id="vivantia-g6-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-6-1.jpg')"><label class="vivantia-prev" for="vivantia-g6-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g6-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-6-2.jpg')"><label class="vivantia-prev" for="vivantia-g6-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g6-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-6-3.jpg')"><label class="vivantia-prev" for="vivantia-g6-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g6-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-6-4.jpg')"><label class="vivantia-prev" for="vivantia-g6-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g6-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g6-1" style="--img:url('img/apto-6-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g6-2" style="--img:url('img/apto-6-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g6-3" style="--img:url('img/apto-6-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g6-4" style="--img:url('img/apto-6-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartamento remodelado en piso alto, con piso nuevo, cocina renovada y excelente ventilación. Dos habitaciones y dos baños en un sector tranquilo.</p>
+          <ul class="vivantia-features"><li>✅ Remodelado</li><li>✅ Piso alto</li><li>✅ Cocina renovada</li><li>✅ Dos baños</li><li>📐 Área aproximada: 55 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <h1>Apartamento remodelado en piso alto</h1>
+          <div class="vivantia-price">$175.000.000</div>
+          <p class="vivantia-where">📍 San Mateo, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Venta</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 2 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 2 baños</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>San Mateo</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 6: cambia 57NUMERO_PROPIETARIO_6 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_6?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20remodelado%20en%20piso%20alto%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$175.000.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_6?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20remodelado%20en%20piso%20alto%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 7: Apartamento duplex con terraza ################ -->
+<article class="vivantia-apt" id="apto-7">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg7" id="vivantia-g7-1" checked><input type="radio" name="vg7" id="vivantia-g7-2"><input type="radio" name="vg7" id="vivantia-g7-3"><input type="radio" name="vg7" id="vivantia-g7-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-7-1.jpg')"><label class="vivantia-prev" for="vivantia-g7-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g7-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-7-2.jpg')"><label class="vivantia-prev" for="vivantia-g7-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g7-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-7-3.jpg')"><label class="vivantia-prev" for="vivantia-g7-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g7-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-7-4.jpg')"><label class="vivantia-prev" for="vivantia-g7-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g7-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g7-1" style="--img:url('img/apto-7-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g7-2" style="--img:url('img/apto-7-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g7-3" style="--img:url('img/apto-7-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g7-4" style="--img:url('img/apto-7-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartamento duplex de cuatro habitaciones con terraza privada y tres baños. Espacios amplios en dos niveles para quien busca más comodidad.</p>
+          <ul class="vivantia-features"><li>✅ Duplex</li><li>✅ Terraza privada</li><li>✅ 3 baños</li><li>✅ Cuatro habitaciones</li><li>📐 Área aproximada: 95 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <h1>Apartamento duplex con terraza</h1>
+          <div class="vivantia-price">$310.000.000</div>
+          <p class="vivantia-where">📍 Compartir, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Venta</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 4 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 3 baños</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>Compartir</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 7: cambia 57NUMERO_PROPIETARIO_7 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_7?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20duplex%20con%20terraza%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$310.000.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_7?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20duplex%20con%20terraza%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+<!-- ################ APARTAMENTO 8: Apartamento listo para estrenar ################ -->
+<article class="vivantia-apt" id="apto-8">
+  <div class="vivantia-container">
+    <a class="vivantia-back" href="apartamentos.html">← Volver a apartamentos</a>
+    <div class="vivantia-layout">
+      <div>
+        <div class="vivantia-gallery">
+          <input type="radio" name="vg8" id="vivantia-g8-1" checked><input type="radio" name="vg8" id="vivantia-g8-2"><input type="radio" name="vg8" id="vivantia-g8-3"><input type="radio" name="vg8" id="vivantia-g8-4">
+          <div class="vivantia-stage"><div class="vivantia-slide" style="--img:url('img/apto-8-1.jpg')"><label class="vivantia-prev" for="vivantia-g8-4" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g8-2" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-8-2.jpg')"><label class="vivantia-prev" for="vivantia-g8-1" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g8-3" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-8-3.jpg')"><label class="vivantia-prev" for="vivantia-g8-2" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g8-4" aria-label="Foto siguiente">›</label></div><div class="vivantia-slide" style="--img:url('img/apto-8-4.jpg')"><label class="vivantia-prev" for="vivantia-g8-3" aria-label="Foto anterior">‹</label><label class="vivantia-next" for="vivantia-g8-1" aria-label="Foto siguiente">›</label></div><em class="vivantia-demo">Ejemplo de demostración</em></div>
+          <div class="vivantia-thumbs"><label for="vivantia-g8-1" style="--img:url('img/apto-8-1.jpg')" aria-label="Ver foto 1"></label><label for="vivantia-g8-2" style="--img:url('img/apto-8-2.jpg')" aria-label="Ver foto 2"></label><label for="vivantia-g8-3" style="--img:url('img/apto-8-3.jpg')" aria-label="Ver foto 3"></label><label for="vivantia-g8-4" style="--img:url('img/apto-8-4.jpg')" aria-label="Ver foto 4"></label></div>
+        </div>
+        <section class="vivantia-desc">
+          <h2>Descripción</h2>
+          <p>Apartamento nuevo de tres habitaciones, listo para estrenar, con acabados de primera y buena ubicación en un conjunto en crecimiento.</p>
+          <ul class="vivantia-features"><li>✅ Nuevo</li><li>✅ Acabados de primera</li><li>✅ Tres habitaciones</li><li>✅ Conjunto en crecimiento</li><li>📐 Área aproximada: 60 m²</li></ul>
+          <p class="vivantia-note">Datos de demostración. Reemplázalos por la información real del inmueble.</p>
+        </section>
+      </div>
+      <aside class="vivantia-side">
+        <div class="vivantia-info">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <h1>Apartamento listo para estrenar</h1>
+          <div class="vivantia-price">$140.000.000</div>
+          <p class="vivantia-where">📍 Terreros, Soacha</p>
+          <div class="vivantia-specs">
+            <div class="vivantia-spec"><span>Modalidad</span><b>Venta</b></div>
+            <div class="vivantia-spec"><span>Habitaciones</span><b>🛏️ 3 habitaciones</b></div>
+            <div class="vivantia-spec"><span>Baños</span><b>🚿 2 baños</b></div>
+            <div class="vivantia-spec"><span>Ubicación</span><b>Terreros</b></div>
+          </div>
+          <div class="vivantia-contact">
+            <strong>Contacto directo con el propietario</strong>
+            <small>WhatsApp del propietario: +57 3XX XXX XXXX (reemplazar)</small>
+            <!-- WHATSAPP DEL APARTAMENTO 8: cambia 57NUMERO_PROPIETARIO_8 por el número del dueño con indicativo y sin signos (ej: 573001234567). Está también en la barra de abajo. -->
+            <a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_8?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20listo%20para%20estrenar%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="vivantia-bar"><b>$140.000.000</b><a class="vivantia-btn" href="https://wa.me/57NUMERO_PROPIETARIO_8?text=Hola%2C%20vi%20el%20apartamento%20%22Apartamento%20listo%20para%20estrenar%22%20en%20Vivantia%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">Contactar al propietario</a></div>
+</article>
+
+</main>
+
+<footer class="vivantia-footer">
+  <b>VIVANTIA</b>
+  <p>Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.</p>
+  <p>© 2026 Vivantia. Todos los derechos reservados</p>
+</footer>
+
+</div>
+</body>
+</html>

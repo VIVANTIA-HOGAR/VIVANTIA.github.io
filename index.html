@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivantia | Encuentra o publica tu próximo hogar</title>
+<meta name="description" content="Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.">
+</head>
+<body>
+<!-- ============ VIVANTIA · INICIO v4 · HTML + CSS puro (sin JavaScript) ============ -->
+<style>
+.vivantia-wrap{--v-navy:#0F172A;--v-night:#0A1020;--v-white:#fff;--v-soft:#F8FAFC;--v-accent:#10B981;--v-lamp:#FBBF24;--v-text:#334155;--v-line:#E2E8F0;
+font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--v-text);line-height:1.6;background:var(--v-white);box-sizing:border-box;overflow-x:clip;font-size:16px;position:relative}
+.vivantia-wrap *,.vivantia-wrap *::before,.vivantia-wrap *::after{box-sizing:border-box}
+.vivantia-wrap a{text-decoration:none;color:inherit}
+.vivantia-wrap h1,.vivantia-wrap h2,.vivantia-wrap h3,.vivantia-wrap h4{font-family:Georgia,"Times New Roman",serif;color:var(--v-navy);line-height:1.15;margin:0 0 .7rem;font-weight:700}
+.vivantia-wrap p{margin:0 0 1rem}
+.vivantia-wrap ul{margin:0;padding:0;list-style:none}
+.vivantia-container{max-width:1080px;margin:0 auto;padding:0 20px}
+.vivantia-section{padding:64px 0}
+.vivantia-section--soft{background:var(--v-soft)}
+.vivantia-section-title{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:34px;padding-left:18px;border-left:6px solid var(--v-accent)}
+
+/* Botones */
+.vivantia-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:1rem;background:var(--v-accent);color:var(--v-navy)!important;border:2px solid var(--v-accent);font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,color .25s;z-index:0}
+.vivantia-btn::before{content:"";position:absolute;inset:0;background:var(--v-navy);transform:translateY(101%);transition:transform .3s;z-index:-1}
+.vivantia-btn:hover,.vivantia-btn:focus-visible{color:#fff!important;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,185,129,.35)}
+.vivantia-btn:hover::before,.vivantia-btn:focus-visible::before{transform:translateY(0)}
+.vivantia-btn--ghost{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.7)}
+.vivantia-btn--ghost::before{background:var(--v-accent)}
+.vivantia-btn--ghost:hover{color:var(--v-navy)!important;border-color:var(--v-accent)}
+.vivantia-btn--dark{background:var(--v-navy);border-color:var(--v-navy);color:#fff!important}
+.vivantia-btn--dark::before{background:var(--v-accent)}
+.vivantia-btn--dark:hover{color:var(--v-navy)!important;border-color:var(--v-accent)}
+
+/* 1. Hero con fachada de edificio */
+.vivantia-hero{position:relative;color:#fff;padding:72px 0 0;
+/* REEMPLAZA la URL por tu foto (biblioteca de medios de WordPress) */
+background:linear-gradient(180deg,rgba(10,16,32,.82),rgba(10,16,32,.96)),url("https://REEMPLAZAR-POR-TU-FOTO.jpg") center/cover,var(--v-night)}
+.vivantia-hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:end}
+.vivantia-hero h1{color:#fff;font-size:clamp(3.2rem,15vw,6.4rem);letter-spacing:.02em;margin-bottom:.6rem}
+.vivantia-hero-sub{font-weight:700;font-size:clamp(1rem,3.4vw,1.3rem);letter-spacing:.07em;color:var(--v-accent);max-width:560px;margin-bottom:14px}
+.vivantia-hero-text{font-size:1.2rem;color:#CBD5E1;margin-bottom:28px}
+.vivantia-hero-actions{display:flex;flex-wrap:wrap;gap:14px;padding-bottom:40px}
+.vivantia-scene{justify-self:center;width:min(100%,320px);position:relative;padding-top:46px}
+.vivantia-scene::before{content:"";position:absolute;top:0;right:6px;width:30px;height:30px;border-radius:50%;background:#F1F5F9;box-shadow:inset -9px -3px 0 0 #CBD5E1,0 0 24px rgba(241,245,249,.35)}
+.vivantia-building{position:relative;background:linear-gradient(90deg,#0C142B 0%,#16244A 50%,#0C142B 100%);border:2px solid #22305A;border-bottom:0;border-radius:6px 6px 0 0;padding:26px 18px 0;margin-top:14px}
+.vivantia-building::before{content:"";position:absolute;top:-14px;left:-8px;right:-8px;height:14px;background:#22305A;border-radius:4px 4px 0 0}
+.vivantia-building::after{content:"";position:absolute;top:-60px;left:50%;width:3px;height:46px;margin-left:-1px;background:#22305A;border-top:6px solid #EF4444;animation:vivantia-beacon 1.6s infinite}
+@keyframes vivantia-beacon{50%{border-top-color:#22305A}}
+.vivantia-windows{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 12px;padding-bottom:20px}
+.vivantia-windows i{--d:1;display:block;position:relative;aspect-ratio:3/4;background:#1A2748;border:3px solid #2C3D6B;border-radius:4px 4px 2px 2px;box-shadow:0 8px 0 -1px #22305A;cursor:pointer;transition:background .3s,box-shadow .3s;animation:vivantia-on 20s calc(var(--d)*1s) infinite backwards}
+.vivantia-windows i::before,.vivantia-windows i::after{content:"";position:absolute;background:rgba(15,23,42,.55)}
+.vivantia-windows i::before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}
+.vivantia-windows i::after{left:0;right:0;top:38%;height:2px}
+.vivantia-windows i:nth-child(2n){--d:5}
+.vivantia-windows i:nth-child(3n){--d:9}
+.vivantia-windows i:nth-child(5n){--d:13}
+.vivantia-windows i:nth-child(7n){--d:3}
+.vivantia-windows i:nth-child(11n){--d:7}
+.vivantia-windows i:nth-child(17n){--d:11}
+.vivantia-windows i:nth-child(15){animation:none;background:linear-gradient(#6EE7B7,#10B981);box-shadow:0 8px 0 -1px #22305A,0 0 18px rgba(16,185,129,.65)}
+.vivantia-windows i:hover{animation:none;background:linear-gradient(#FEF3C7,#FBBF24);box-shadow:0 8px 0 -1px #22305A,0 0 20px rgba(251,191,36,.75)}
+@keyframes vivantia-on{0%{background:#1A2748;box-shadow:0 8px 0 -1px #22305A}4%,82%{background:linear-gradient(#FEF3C7,#FBBF24);box-shadow:0 8px 0 -1px #22305A,0 0 18px rgba(251,191,36,.6)}88%,100%{background:#1A2748;box-shadow:0 8px 0 -1px #22305A}}
+.vivantia-door{margin:0 auto;width:30%;height:52px;background:linear-gradient(#34D399,#10B981);border-radius:30px 30px 0 0;border:3px solid #22305A;border-bottom:0;position:relative}
+.vivantia-door::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(5,59,42,.5)}
+.vivantia-ground{height:10px;background:#22305A;border-radius:0 0 4px 4px;margin:0 -14px}
+
+/* 2. ¿Qué quieres hacer? */
+.vivantia-choices{display:grid;grid-template-columns:1fr;gap:24px}
+.vivantia-choice{position:relative;background:#fff;border:2px solid var(--v-line);border-radius:22px;padding:34px 26px 30px;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s}
+.vivantia-choice::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--v-accent);transition:width .4s}
+.vivantia-choice:hover{border-color:var(--v-accent);transform:translateY(-6px);box-shadow:0 18px 36px rgba(15,23,42,.14)}
+.vivantia-choice:hover::after{width:100%}
+.vivantia-circle{width:116px;height:116px;border-radius:50%;margin-bottom:20px;display:flex;align-items:center;justify-content:center;font-size:2.9rem;border:4px solid #fff;box-shadow:0 0 0 3px var(--v-accent);transition:transform .4s;background:linear-gradient(135deg,#CBD5E1,#94A3B8)}
+.vivantia-choice:hover .vivantia-circle{transform:scale(1.08) rotate(-4deg)}
+/* REEMPLAZA las URL por tus fotos */
+.vivantia-circle--1{background:url("https://REEMPLAZAR-FOTO-BUSCO.jpg") center/cover,linear-gradient(135deg,#CBD5E1,#94A3B8)}
+.vivantia-circle--2{background:url("https://REEMPLAZAR-FOTO-PUBLICAR.jpg") center/cover,linear-gradient(135deg,#CBD5E1,#94A3B8)}
+.vivantia-choice h3{font-size:1.5rem}
+.vivantia-choice p{flex:1}
+
+/* 3. Cómo funciona: pisos con número grande */
+.vivantia-steps{display:grid;grid-template-columns:1fr;gap:18px}
+.vivantia-step{position:relative;background:#fff;border:1px solid var(--v-line);border-radius:18px;padding:30px 24px 26px;overflow:hidden;transition:background .3s,transform .3s}
+.vivantia-step::before{content:attr(data-n);position:absolute;right:14px;top:-18px;font-family:Georgia,serif;font-size:7rem;font-weight:700;color:transparent;-webkit-text-stroke:2px var(--v-line);transition:-webkit-text-stroke-color .3s}
+.vivantia-step h3,.vivantia-step p{position:relative}
+.vivantia-step h3{font-size:1.2rem;max-width:80%}
+.vivantia-step p{margin:0}
+.vivantia-step:hover{background:var(--v-navy);transform:translateX(6px)}
+.vivantia-step:hover h3{color:#fff}
+.vivantia-step:hover p{color:#CBD5E1}
+.vivantia-step:hover::before{-webkit-text-stroke-color:var(--v-accent)}
+
+/* 4. Beneficios: pestañas sin JavaScript */
+.vivantia-tabs input{position:absolute;opacity:0;pointer-events:none}
+.vivantia-tablist{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.vivantia-tablist label{flex:1 1 240px;text-align:center;padding:15px 18px;border-radius:14px;border:2px solid var(--v-line);font-weight:700;cursor:pointer;color:var(--v-navy);transition:all .25s;background:#fff}
+.vivantia-tablist label:hover{border-color:var(--v-accent)}
+#vivantia-t1:checked~.vivantia-tablist label[for="vivantia-t1"],#vivantia-t2:checked~.vivantia-tablist label[for="vivantia-t2"]{background:var(--v-navy);color:#fff;border-color:var(--v-navy);box-shadow:0 8px 20px rgba(15,23,42,.25)}
+#vivantia-t1:focus-visible~.vivantia-tablist label[for="vivantia-t1"],#vivantia-t2:focus-visible~.vivantia-tablist label[for="vivantia-t2"]{outline:3px solid var(--v-accent);outline-offset:2px}
+.vivantia-panel{display:none;background:#fff;border:1px solid var(--v-line);border-radius:20px;padding:30px 26px;box-shadow:0 8px 24px rgba(15,23,42,.08);animation:vivantia-fade .45s}
+#vivantia-t1:checked~.vivantia-panel--1,#vivantia-t2:checked~.vivantia-panel--2{display:block}
+.vivantia-panel h3{font-size:1.4rem;margin-bottom:1rem}
+.vivantia-panel li{padding:13px 0;border-bottom:1px solid var(--v-line);transition:padding-left .25s,color .25s}
+.vivantia-panel li:last-child{border-bottom:0}
+.vivantia-panel li:hover{padding-left:12px;color:var(--v-navy)}
+@keyframes vivantia-fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* 5. Nueva forma de encontrar vivienda */
+.vivantia-block{max-width:760px;margin-bottom:34px}
+.vivantia-block h3,.vivantia-banner h3,.vivantia-final h3{font-size:1.05rem;letter-spacing:.12em;color:#059669}
+.vivantia-banner{position:relative;background:var(--v-navy);color:#CBD5E1;border-radius:24px;padding:40px 26px;margin-bottom:26px;overflow:hidden}
+.vivantia-banner::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),transparent 70%)}
+.vivantia-banner h3{color:var(--v-accent);display:flex;align-items:center;gap:10px}
+.vivantia-banner h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--v-accent);animation:vivantia-pulse 1.8s infinite}
+@keyframes vivantia-pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.7)}100%{box-shadow:0 0 0 14px rgba(16,185,129,0)}}
+.vivantia-banner strong,.vivantia-final strong{display:block;font-family:Georgia,serif;font-size:1.4rem;margin-bottom:12px;line-height:1.25}
+.vivantia-banner strong{color:#fff}
+.vivantia-final{background:var(--v-accent);border-radius:24px;padding:40px 26px;color:#053B2A}
+.vivantia-final h3{color:#053B2A}
+.vivantia-final strong{color:var(--v-navy);font-size:1.7rem}
+.vivantia-final .vivantia-btn{background:var(--v-navy);border-color:var(--v-navy);color:#fff!important}
+.vivantia-final .vivantia-btn::before{background:#fff}
+.vivantia-final .vivantia-btn:hover{color:var(--v-navy)!important}
+
+/* 6. Video */
+.vivantia-video{max-width:760px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(15,23,42,.2);min-height:60px}
+
+/* 7. Footer */
+.vivantia-footer{background:var(--v-night);color:#CBD5E1;padding:56px 0 26px;overflow:hidden}
+.vivantia-footer-brand{font-family:Georgia,serif;font-size:clamp(3rem,16vw,7rem);font-weight:700;letter-spacing:.04em;line-height:1;color:transparent;-webkit-text-stroke:2px #243455;margin-bottom:28px;transition:-webkit-text-stroke-color .4s,color .4s;cursor:default}
+.vivantia-footer-brand:hover{-webkit-text-stroke-color:var(--v-accent);color:rgba(16,185,129,.08)}
+.vivantia-footer-grid{display:grid;grid-template-columns:1fr;gap:26px}
+.vivantia-footer h4{color:#fff;font-size:1rem;font-family:"Trebuchet MS",Arial,sans-serif;margin-bottom:.6rem}
+.vivantia-footer li{padding:4px 0}
+.vivantia-footer li a{display:inline-block;transition:color .2s,transform .2s}
+.vivantia-footer li a:hover{color:var(--v-accent);transform:translateX(6px)}
+.vivantia-footer p{margin:0 0 .5rem}
+.vivantia-footer-bottom{margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+
+/* Botón flotante (visible en todo momento) */
+.vivantia-float{position:fixed;right:16px;bottom:16px;z-index:50;padding:14px 22px;font-size:.95rem;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:vivantia-bob 3s ease-in-out infinite}
+@keyframes vivantia-bob{50%{transform:translateY(-5px)}}
+
+/* Aparición al hacer scroll (solo navegadores compatibles; si no, se ve normal) */
+@supports (animation-timeline:view()){
+.vivantia-reveal{animation:vivantia-rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+@keyframes vivantia-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.vivantia-wrap *{animation:none!important;transition:none!important}}
+
+@media (max-width:599px){
+.vivantia-hero-actions .vivantia-btn,.vivantia-banner .vivantia-btn,.vivantia-final .vivantia-btn,.vivantia-choice .vivantia-btn{width:100%}
+}
+@media (min-width:760px){
+.vivantia-hero{padding-top:96px}
+.vivantia-hero-grid{grid-template-columns:1.25fr 1fr}
+.vivantia-scene{justify-self:end;width:100%;max-width:360px}
+.vivantia-choices{grid-template-columns:1fr 1fr}
+.vivantia-steps{grid-template-columns:repeat(3,1fr)}
+.vivantia-section{padding:88px 0}
+.vivantia-footer-grid{grid-template-columns:2fr 1fr 1fr}
+.vivantia-banner,.vivantia-final{padding:54px 48px}
+}
+
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff}
+.vivantia-topbar{position:sticky;top:0;z-index:60;background:#0A1020;border-bottom:1px solid #1E2A4A;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.vivantia-topbar .vivantia-brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.1em;color:#fff;display:flex;align-items:center;gap:9px}
+.vivantia-topbar .vivantia-brand::before{content:"";width:38px;height:27px;background:url(data:image/png;base64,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) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(16,185,129,.55))}
+.vivantia-topbar nav{display:flex;gap:18px;font-size:.92rem;font-weight:700}
+.vivantia-topbar nav a{color:#CBD5E1;padding:4px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.vivantia-topbar nav a:hover,.vivantia-topbar nav a[aria-current]{color:#fff;border-color:#10B981}
+@media (max-width:420px){.vivantia-topbar nav{gap:12px;font-size:.82rem}.vivantia-topbar .vivantia-brand{font-size:1.05rem}}
+@media (max-width:480px){.vivantia-topbar{flex-wrap:wrap;gap:6px}.vivantia-topbar nav{width:100%;justify-content:space-between;font-size:.8rem}}
+
+/* Logo encima del título */
+.vivantia-herologo{display:block;width:clamp(96px,28vw,160px);height:auto;margin:0 0 14px;filter:drop-shadow(0 0 16px rgba(16,185,129,.5));animation:vivantia-float 4s ease-in-out infinite;transition:transform .3s}
+.vivantia-herologo:hover{transform:scale(1.08) rotate(-4deg)}
+@keyframes vivantia-float{50%{transform:translateY(-8px)}}
+</style>
+
+<div class="vivantia-wrap">
+
+<!-- ========== BARRA DE NAVEGACIÓN ========== -->
+<div class="vivantia-topbar">
+  <a class="vivantia-brand" href="index.html">VIVANTIA</a>
+  <nav aria-label="Navegación principal">
+    <a href="index.html" aria-current="page">Inicio</a>
+    <a href="apartamentos.html">Apartamentos</a>
+    <a href="publicar.html">Publicar</a>
+    <a href="sobre-nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+  </nav>
+</div>
+
+
+
+<!-- Botón flotante: siempre visible -->
+<a class="vivantia-btn vivantia-float" href="publicar.html">Publicar Inmueble</a>
+
+<!-- ========== SECCIÓN 1: HERO / ENCABEZADO PRINCIPAL ========== -->
+<header class="vivantia-hero">
+  <div class="vivantia-container vivantia-hero-grid">
+    <div>
+      <!-- LOGO DE VIVANTIA (incluido dentro del archivo, no necesitas subir imagen) -->
+      <img class="vivantia-herologo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAEoCAYAAAAXPoWWAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjQ4NzJmMzk3LWViZDQtNDkyOC05ZWQ3LWNhNjNhMTljNTYyNgAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNopAhAHXss4/MrX72Zt2D9OgAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6NGRjYzJiNzEtMmFjNy00MjM0LTlhMTMtOGE3MTBlMTQyMjZkbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaHxLPwrHAe2w4RY+oKo1Y4gAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIOcNx9HYQPokwZ1mYK/ybEEKyxk1TWok6hKLXwmkNkwtpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2hGv+W6T3ARrjG+gQsRnXLwAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggqAklP/yA5CJkWpbWGEjHLrBK3O9WpVS4DSkBzWhPKmdkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo0ODcyZjM5Ny1lYmQ0LTQ5MjgtOWVkNy1jYTYzYTE5YzU2MjYvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpmMDhiMWZkOC1kNjIzLTQ2YWEtYmQ4YS1lNWZmZGQyM2M0MGJyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5w3H0dhA+iTBnWZgr/JsQQrLGTVNaiTqEotfCaQ2TC2iY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIMtCa8nit4MK8YV+VauHcwqd7M1sEF2VDbUyzEs1sIeLomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIP8OZqt9LqKPeUPYmNXSZloUlH6dVCy6cAkNOpC7rYkGdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Logo de Vivantia" width="420" height="296">
+      <h1>Vivantia</h1>
+      <p class="vivantia-hero-sub">ENCUENTRA O PUBLICA TU PROXIMO HOGAR SIN COMPLICACIONES</p>
+      <p class="vivantia-hero-text">Tu apartamento en minutos</p>
+      <div class="vivantia-hero-actions">
+        <a class="vivantia-btn" href="apartamentos.html">Ver Apartamento</a>
+        <a class="vivantia-btn vivantia-btn--ghost" href="publicar.html">Publicar Inmueble</a>
+      </div>
+    </div>
+    <!-- Edificio decorativo: las luces de los apartamentos se van encendiendo una a una; también se encienden al pasar el cursor o el dedo -->
+    <div class="vivantia-scene" aria-hidden="true">
+      <div class="vivantia-building">
+        <div class="vivantia-windows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="vivantia-door"></div>
+      </div>
+      <div class="vivantia-ground"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ========== SECCIÓN 2: ¿QUÉ QUIERES HACER? ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container">
+    <h2 class="vivantia-section-title">¿QUÉ QUIERES HACER?</h2>
+    <div class="vivantia-choices">
+      <article class="vivantia-choice vivantia-reveal">
+        <div class="vivantia-circle vivantia-circle--1" aria-hidden="true">🔍</div>
+        <h3>Busco apartamento</h3>
+        <p>Encuentra opciones de arriendo y venta publicadas directamente por propietarios. Explora las propiedades disponibles y comunícate de forma rápida mediante WhatsApp.</p>
+        <a class="vivantia-btn vivantia-btn--dark" href="apartamentos.html">Ver Apartamentos</a>
+      </article>
+      <article class="vivantia-choice vivantia-reveal">
+        <div class="vivantia-circle vivantia-circle--2" aria-hidden="true">🏠</div>
+        <h3>Quiero publicar mi apartamento</h3>
+        <p>Aumenta la visibilidad de tu inmueble y recibe contactos de personas interesadas en comprar o arrendar. Publicar es fácil, rápido y económico.</p>
+        <a class="vivantia-btn" href="publicar.html">Publicar Inmueble</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECCIÓN 3: ¿CÓMO FUNCIONA VIVANTIA? ========== -->
+<section class="vivantia-section vivantia-section--soft">
+  <div class="vivantia-container">
+    <h2 class="vivantia-section-title">¿CÓMO FUNCIONA VIVANTIA?</h2>
+    <div class="vivantia-steps">
+      <article class="vivantia-step vivantia-reveal" data-n="1">
+        <h3>1. Publica tu apartamento</h3>
+        <p>Los propietarios registran su inmueble con fotos, información y datos de contacto.</p>
+      </article>
+      <article class="vivantia-step vivantia-reveal" data-n="2">
+        <h3>2. Los interesados encuentran tu publicación</h3>
+        <p>Las personas pueden explorar las propiedades disponibles desde la plataforma o mediante códigos QR ubicados en conjuntos residenciales.</p>
+      </article>
+      <article class="vivantia-step vivantia-reveal" data-n="3">
+        <h3>3. Contacto directo</h3>
+        <p>Los interesados se comunican directamente con el propietario mediante WhatsApp, sin intermediarios ni procesos complicados</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECCIÓN 4: BENEFICIOS DE USAR VIVANTIA (pestañas CSS) ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container">
+    <h2 class="vivantia-section-title">BENEFICIOS DE USAR VIVANTIA</h2>
+    <div class="vivantia-tabs">
+      <input type="radio" name="vivantia-tab" id="vivantia-t1" checked>
+      <input type="radio" name="vivantia-tab" id="vivantia-t2">
+      <div class="vivantia-tablist">
+        <label for="vivantia-t1">Para quienes buscan apartamento</label>
+        <label for="vivantia-t2">Para propietarios</label>
+      </div>
+      <div class="vivantia-panel vivantia-panel--1">
+        <h3>Para quienes buscan apartamento</h3>
+        <ul>
+          <li>✅ Información clara y organizada.</li>
+          <li>✅ Contacto directo con el propietario.</li>
+          <li>✅ Proceso rápido y sencillo.</li>
+          <li>✅ Acceso desde cualquier dispositivo.</li>
+        </ul>
+      </div>
+      <div class="vivantia-panel vivantia-panel--2">
+        <h3>Para propietarios</h3>
+        <ul>
+          <li>✅ Mayor visibilidad para tu inmueble.</li>
+          <li>✅ Publicación sencilla y económica.</li>
+          <li>✅ Más oportunidades de arrendar o vender.</li>
+          <li>✅ Contacto directo con personas interesadas.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECCIÓN 5: UNA NUEVA FORMA DE ENCONTRAR VIVIENDA ========== -->
+<section class="vivantia-section vivantia-section--soft">
+  <div class="vivantia-container">
+    <h2 class="vivantia-section-title">UNA NUEVA FORMA DE ENCONTRAR VIVIENDA</h2>
+
+    <!-- Subbloque 1: Nuestra propuesta -->
+    <div class="vivantia-block vivantia-reveal">
+      <h3>NUESTRA PROPUESTA</h3>
+      <p>Vivantia busca simplificar la búsqueda y publicación de apartamentos mediante herramientas digitales accesibles para propietarios e interesados.</p>
+      <p>Nuestra misión es conectar personas con oportunidades de vivienda de manera rápida, clara y confiable.</p>
+    </div>
+
+    <!-- Subbloque 2: Próximamente -->
+    <div class="vivantia-banner vivantia-reveal">
+      <h3>PRÓXIMAMENTE</h3>
+      <strong>Estamos incorporando los primeros apartamentos a la plataforma</strong>
+      <p>Actualmente nos encontramos vinculando los primeros propietarios para ofrecer cada vez más opciones de vivienda.</p>
+      <p>Si tienes un apartamento disponible para venta o arriendo, este es el mejor momento para ser uno de los primeros en aparecer en Vivantia.</p>
+      <a class="vivantia-btn" href="publicar.html">Publicar Inmueble</a>
+    </div>
+
+    <!-- Subbloque 3: Llamado a la acción final -->
+    <div class="vivantia-final vivantia-reveal">
+      <h3>LLAMADO A LA ACCIÓN FINAL</h3>
+      <strong>¿Tienes un apartamento disponible?</strong>
+      <p>Publica tu inmueble y permite que más personas lo encuentren fácilmente.</p>
+      <a class="vivantia-btn" href="publicar.html">Publicar Inmueble</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SECCIÓN 6: VIDEO DE PRESENTACIÓN ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container">
+    <div class="vivantia-video">
+      <!-- AQUÍ VA TU VIDEO. Cuando lo tengas, borra este comentario y pega esta línea con tu ID de YouTube:
+      <iframe src="https://www.youtube.com/embed/TU_ID_DE_VIDEO" title="Video de presentación de Vivantia" style="width:100%;aspect-ratio:16/9;border:0;display:block" allowfullscreen></iframe> -->
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== SECCIÓN 7: PIE DE PÁGINA (FOOTER) ========== -->
+<footer class="vivantia-footer">
+  <div class="vivantia-container">
+    <div class="vivantia-footer-brand">VIVANTIA</div>
+    <div class="vivantia-footer-grid">
+      <div>
+        <p>Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.</p>
+      </div>
+      <div>
+        <h4>Más información</h4>
+        <ul>
+          <li><a href="https://wa.me/573103274017" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:vivantiatuhogar@gmail.com">Correo electrónico</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Derechos</h4>
+        <p>© 2026 Vivantia. Todos los derechos reservados</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+<!-- ============ FIN VIVANTIA ============ -->
+
+</body>
+</html>

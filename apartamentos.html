@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartamentos | Vivantia</title>
+<meta name="description" content="Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.">
+</head>
+<body>
+<!-- ============ VIVANTIA · PÁGINA 2: APARTAMENTOS · HTML + CSS puro (sin JavaScript) ============ -->
+<style>
+.vivantia-wrap{--v-navy:#0F172A;--v-night:#0A1020;--v-soft:#F8FAFC;--v-accent:#10B981;--v-lamp:#FBBF24;--v-text:#334155;--v-line:#E2E8F0;
+font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--v-text);line-height:1.6;background:#fff;box-sizing:border-box;overflow-x:clip;font-size:16px;position:relative}
+.vivantia-wrap *,.vivantia-wrap *::before,.vivantia-wrap *::after{box-sizing:border-box}
+.vivantia-wrap a{text-decoration:none;color:inherit}
+.vivantia-wrap h1,.vivantia-wrap h2,.vivantia-wrap h3{font-family:Georgia,"Times New Roman",serif;color:var(--v-navy);line-height:1.2;margin:0 0 .6rem;font-weight:700}
+.vivantia-wrap p{margin:0 0 1rem}
+.vivantia-container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Botones */
+.vivantia-btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:999px;font-weight:700;font-size:.95rem;background:var(--v-accent);color:var(--v-navy)!important;border:2px solid var(--v-accent);font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,color .25s;z-index:0;text-align:center}
+.vivantia-btn::before{content:"";position:absolute;inset:0;background:var(--v-navy);transform:translateY(101%);transition:transform .3s;z-index:-1}
+.vivantia-btn:hover,.vivantia-btn:focus-visible{color:#fff!important;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,185,129,.35)}
+.vivantia-btn:hover::before,.vivantia-btn:focus-visible::before{transform:translateY(0)}
+.vivantia-btn--dark{background:var(--v-navy);border-color:var(--v-navy);color:#fff!important}
+.vivantia-btn--dark::before{background:var(--v-accent)}
+.vivantia-btn--dark:hover{color:var(--v-navy)!important;border-color:var(--v-accent)}
+.vivantia-btn--line{background:#fff;color:var(--v-navy)!important;border-color:var(--v-line)}
+.vivantia-btn--line:hover{border-color:var(--v-navy)}
+
+/* Encabezado con luces */
+.vivantia-hero{background:linear-gradient(180deg,rgba(10,16,32,.85),rgba(10,16,32,.97)),url("https://REEMPLAZAR-POR-TU-FOTO.jpg") center/cover,var(--v-night);color:#fff;padding:60px 0 0}
+.vivantia-hero h1{color:#fff;font-size:clamp(2.6rem,11vw,4.6rem);letter-spacing:.02em}
+.vivantia-hero p{color:#CBD5E1;font-size:1.1rem;max-width:560px}
+.vivantia-skyline{display:flex;gap:10px;margin-top:34px;padding:0 20px;justify-content:center}
+.vivantia-skyline i{--d:1;display:block;flex:0 0 26px;height:34px;background:#1A2748;border:3px solid #2C3D6B;border-bottom:0;border-radius:4px 4px 0 0;animation:vivantia-on 14s calc(var(--d)*1s) infinite backwards}
+.vivantia-skyline i:nth-child(2n){--d:4}.vivantia-skyline i:nth-child(3n){--d:7}.vivantia-skyline i:nth-child(5n){--d:10}.vivantia-skyline i:nth-child(7n){--d:2}
+@keyframes vivantia-on{0%{background:#1A2748}4%,82%{background:linear-gradient(#FEF3C7,#FBBF24);box-shadow:0 0 14px rgba(251,191,36,.55)}88%,100%{background:#1A2748;box-shadow:none}}
+
+/* Layout del catálogo */
+.vivantia-section{background:var(--v-soft);padding:36px 0 64px}
+.vivantia-app{counter-reset:vis;display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
+.vivantia-ftoggle{position:absolute;opacity:0;pointer-events:none}
+.vivantia-fbtn{display:flex;justify-content:space-between;align-items:center;background:var(--v-navy);color:#fff;font-weight:700;padding:15px 20px;border-radius:14px;cursor:pointer}
+.vivantia-fbtn::after{content:"+";font-size:1.4rem;line-height:1;transition:transform .3s}
+.vivantia-ftoggle:checked+.vivantia-fbtn::after{transform:rotate(45deg)}
+.vivantia-ftoggle:focus-visible+.vivantia-fbtn{outline:3px solid var(--v-accent);outline-offset:2px}
+.vivantia-filters{display:none;background:#fff;border:1px solid var(--v-line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.vivantia-ftoggle:checked~.vivantia-filters{display:block;animation:vivantia-in .35s}
+.vivantia-filters h2{font-size:1.25rem;border-left:5px solid var(--v-accent);padding-left:12px;margin-bottom:16px}
+.vivantia-field{margin-bottom:14px}
+.vivantia-field label{display:block;font-size:.85rem;font-weight:700;color:var(--v-navy);margin-bottom:5px}
+.vivantia-field select{width:100%;padding:13px 12px;border:2px solid var(--v-line);border-radius:12px;font-size:1rem;font-family:inherit;background:#fff;color:var(--v-text);transition:border-color .2s}
+.vivantia-field select:hover{border-color:#94A3B8}
+.vivantia-field select:focus{outline:3px solid rgba(16,185,129,.35);border-color:var(--v-accent)}
+.vivantia-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vivantia-filters .vivantia-btn{width:100%}
+
+/* Resultados */
+.vivantia-grid{position:relative;isolation:isolate;overflow:hidden;min-height:300px;display:grid;grid-template-columns:1fr;gap:22px;padding:8px;margin:-8px}
+.vivantia-empty{position:absolute;inset:0;z-index:-2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff;border:2px dashed #CBD5E1;border-radius:20px}
+.vivantia-empty .vivantia-ico{font-size:2.6rem}
+.vivantia-empty h3{font-size:1.4rem}
+.vivantia-empty p{max-width:420px}
+.vivantia-apt{position:relative;top:0;background:#fff;border:1px solid var(--v-line);border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.07);counter-increment:vis;transition:top .3s,box-shadow .3s,border-color .3s;animation:vivantia-in .5s both}
+/* La lámina blanca de cada tarjeta visible tapa el mensaje "sin resultados" */
+.vivantia-apt::before{content:"";position:absolute;left:-200vmax;top:-200vmax;width:400vmax;height:400vmax;background:var(--v-soft);z-index:-1;pointer-events:none}
+.vivantia-apt:hover{top:-6px;border-color:var(--v-accent);box-shadow:0 18px 36px rgba(15,23,42,.15)}
+@keyframes vivantia-in{from{top:18px}to{top:0}}
+.vivantia-apt-img{height:200px;position:relative;border-radius:19px 19px 0 0;overflow:hidden;background:var(--img,none) center/cover,linear-gradient(135deg,#CBD5E1,#94A3B8)}
+.vivantia-apt-img::after{content:"";position:absolute;inset:0;background:inherit;transition:transform .5s;z-index:0}
+.vivantia-apt:hover .vivantia-apt-img::after{transform:scale(1.08)}
+.vivantia-tag,.vivantia-fav,.vivantia-demo{position:absolute;z-index:1}
+.vivantia-tag{top:12px;left:12px;background:var(--v-navy);color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.06em;padding:5px 13px;border-radius:999px}
+.vivantia-tag--venta{background:var(--v-accent);color:#053B2A}
+.vivantia-demo{left:12px;bottom:10px;font-style:normal;font-size:.72rem;background:rgba(255,255,255,.92);padding:3px 10px;border-radius:999px;color:var(--v-navy)}
+.vivantia-fav{top:8px;right:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);border-radius:50%;cursor:pointer;font-size:1.2rem;transition:transform .2s}
+.vivantia-fav:hover{transform:scale(1.15)}
+.vivantia-fav input{position:absolute;opacity:0}
+.vivantia-fav span{color:#94A3B8;transition:color .2s,transform .3s}
+.vivantia-fav input:checked+span{color:#EF4444;transform:scale(1.2)}
+.vivantia-fav input:focus-visible+span{outline:3px solid var(--v-accent);border-radius:50%}
+.vivantia-apt-body{padding:18px 20px 22px}
+.vivantia-apt-body h3{font-size:1.15rem;margin-bottom:.3rem}
+.vivantia-price{font-family:Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--v-navy);margin-bottom:.4rem}
+.vivantia-price small{font-family:"Trebuchet MS",Arial,sans-serif;font-size:.82rem;font-weight:400;color:#64748B}
+.vivantia-apt-body p{margin:0 0 .3rem;font-size:.95rem}
+.vivantia-apt-body .vivantia-btn{width:100%;margin-top:12px}
+.vivantia-countline{margin:20px 0 0;font-size:.9rem;color:#64748B}
+.vivantia-num::before{content:counter(vis);font-weight:700;color:var(--v-navy)}
+
+/* CTA y footer */
+.vivantia-cta{background:var(--v-accent);color:#053B2A;padding:48px 0;text-align:center}
+.vivantia-cta h2{color:var(--v-navy);font-size:clamp(1.5rem,5vw,2.1rem)}
+.vivantia-cta .vivantia-btn{background:var(--v-navy);border-color:var(--v-navy);color:#fff!important}
+.vivantia-cta .vivantia-btn::before{background:#fff}
+.vivantia-cta .vivantia-btn:hover{color:var(--v-navy)!important}
+.vivantia-footer{background:var(--v-night);color:#CBD5E1;padding:44px 0 24px}
+.vivantia-footer-brand{font-family:Georgia,serif;font-size:clamp(2.6rem,14vw,5.5rem);font-weight:700;letter-spacing:.04em;line-height:1;color:transparent;-webkit-text-stroke:2px #243455;margin-bottom:22px;transition:-webkit-text-stroke-color .4s}
+.vivantia-footer-brand:hover{-webkit-text-stroke-color:var(--v-accent)}
+.vivantia-footer-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.vivantia-footer h4{color:#fff;margin:0 0 .5rem;font-size:1rem}
+.vivantia-footer ul{margin:0;padding:0;list-style:none}
+.vivantia-footer li{padding:4px 0}
+.vivantia-footer li a{display:inline-block;transition:color .2s,transform .2s}
+.vivantia-footer li a:hover{color:var(--v-accent);transform:translateX(6px)}
+.vivantia-footer p{margin:0 0 .5rem}
+
+.vivantia-float{position:fixed;right:16px;bottom:16px;z-index:50;padding:14px 22px;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:vivantia-bob 3s ease-in-out infinite}
+@keyframes vivantia-bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.vivantia-wrap *{animation:none!important;transition:none!important}}
+
+@media (min-width:640px){.vivantia-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){
+.vivantia-hero{padding-top:80px}
+.vivantia-app{grid-template-columns:290px 1fr;gap:30px}
+.vivantia-fbtn{display:none}
+.vivantia-filters{display:block;position:sticky;top:14px}
+.vivantia-footer-grid{grid-template-columns:2fr 1fr 1fr}
+}
+@media (min-width:1000px){.vivantia-grid{gap:24px}}
+
+/* ===== FILTROS (solo CSS, usando :has) ===== */
+.vivantia-app:has(#vivantia-op option[value="arriendo"]:checked) .vivantia-apt:not([data-op="arriendo"]){display:none}
+.vivantia-app:has(#vivantia-op option[value="venta"]:checked) .vivantia-apt:not([data-op="venta"]){display:none}
+.vivantia-app:has(#vivantia-loc option[value="ciudad-verde"]:checked) .vivantia-apt:not([data-loc="ciudad-verde"]){display:none}
+.vivantia-app:has(#vivantia-loc option[value="san-mateo"]:checked) .vivantia-apt:not([data-loc="san-mateo"]){display:none}
+.vivantia-app:has(#vivantia-loc option[value="compartir"]:checked) .vivantia-apt:not([data-loc="compartir"]){display:none}
+.vivantia-app:has(#vivantia-loc option[value="terreros"]:checked) .vivantia-apt:not([data-loc="terreros"]){display:none}
+.vivantia-app:has(#vivantia-min option[value="1"]:checked) .vivantia-apt:is([data-t="0"]){display:none}
+.vivantia-app:has(#vivantia-max option[value="1"]:checked) .vivantia-apt:is([data-t="1"],[data-t="2"],[data-t="3"],[data-t="4"],[data-t="5"],[data-t="6"]){display:none}
+.vivantia-app:has(#vivantia-min option[value="2"]:checked) .vivantia-apt:is([data-t="0"],[data-t="1"]){display:none}
+.vivantia-app:has(#vivantia-max option[value="2"]:checked) .vivantia-apt:is([data-t="2"],[data-t="3"],[data-t="4"],[data-t="5"],[data-t="6"]){display:none}
+.vivantia-app:has(#vivantia-min option[value="3"]:checked) .vivantia-apt:is([data-t="0"],[data-t="1"],[data-t="2"]){display:none}
+.vivantia-app:has(#vivantia-max option[value="3"]:checked) .vivantia-apt:is([data-t="3"],[data-t="4"],[data-t="5"],[data-t="6"]){display:none}
+.vivantia-app:has(#vivantia-min option[value="4"]:checked) .vivantia-apt:is([data-t="0"],[data-t="1"],[data-t="2"],[data-t="3"]){display:none}
+.vivantia-app:has(#vivantia-max option[value="4"]:checked) .vivantia-apt:is([data-t="4"],[data-t="5"],[data-t="6"]){display:none}
+.vivantia-app:has(#vivantia-min option[value="5"]:checked) .vivantia-apt:is([data-t="0"],[data-t="1"],[data-t="2"],[data-t="3"],[data-t="4"]){display:none}
+.vivantia-app:has(#vivantia-max option[value="5"]:checked) .vivantia-apt:is([data-t="5"],[data-t="6"]){display:none}
+.vivantia-app:has(#vivantia-min option[value="6"]:checked) .vivantia-apt:is([data-t="0"],[data-t="1"],[data-t="2"],[data-t="3"],[data-t="4"],[data-t="5"]){display:none}
+.vivantia-app:has(#vivantia-max option[value="6"]:checked) .vivantia-apt:is([data-t="6"]){display:none}
+.vivantia-app:has(#vivantia-rooms option[value="2"]:checked) .vivantia-apt:is([data-r="1"]){display:none}
+.vivantia-app:has(#vivantia-rooms option[value="3"]:checked) .vivantia-apt:is([data-r="1"],[data-r="2"]){display:none}
+.vivantia-app:has(#vivantia-rooms option[value="4"]:checked) .vivantia-apt:is([data-r="1"],[data-r="2"],[data-r="3"]){display:none}
+
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff}
+.vivantia-topbar{position:sticky;top:0;z-index:60;background:#0A1020;border-bottom:1px solid #1E2A4A;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.vivantia-topbar .vivantia-brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.1em;color:#fff;display:flex;align-items:center;gap:9px}
+.vivantia-topbar .vivantia-brand::before{content:"";width:38px;height:27px;background:url(data:image/png;base64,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) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(16,185,129,.55))}
+.vivantia-topbar nav{display:flex;gap:18px;font-size:.92rem;font-weight:700}
+.vivantia-topbar nav a{color:#CBD5E1;padding:4px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.vivantia-topbar nav a:hover,.vivantia-topbar nav a[aria-current]{color:#fff;border-color:#10B981}
+@media (max-width:420px){.vivantia-topbar nav{gap:12px;font-size:.82rem}.vivantia-topbar .vivantia-brand{font-size:1.05rem}}
+@media (max-width:480px){.vivantia-topbar{flex-wrap:wrap;gap:6px}.vivantia-topbar nav{width:100%;justify-content:space-between;font-size:.8rem}}
+</style>
+
+<div class="vivantia-wrap">
+
+<!-- ========== BARRA DE NAVEGACIÓN ========== -->
+<div class="vivantia-topbar">
+  <a class="vivantia-brand" href="index.html">VIVANTIA</a>
+  <nav aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="apartamentos.html" aria-current="page">Apartamentos</a>
+    <a href="publicar.html">Publicar</a>
+    <a href="sobre-nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+  </nav>
+</div>
+
+
+
+<a class="vivantia-btn vivantia-float" href="publicar.html">Publicar Inmueble</a>
+
+<!-- ========== ENCABEZADO ========== -->
+<header class="vivantia-hero">
+  <div class="vivantia-container">
+    <h1>Apartamentos</h1>
+    <p>Explora las opciones de arriendo y venta publicadas directamente por propietarios y comunícate por WhatsApp.</p>
+  </div>
+  <div class="vivantia-skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+<section class="vivantia-section">
+  <div class="vivantia-container">
+    <!-- El <form> permite que el botón "Limpiar filtros" reinicie todo sin JavaScript -->
+    <form class="vivantia-app" action="#" method="get">
+
+      <!-- ========== FILTROS ========== -->
+      <input type="checkbox" id="vivantia-ftoggle" class="vivantia-ftoggle">
+      <label class="vivantia-fbtn" for="vivantia-ftoggle">Filtros de búsqueda</label>
+      <aside class="vivantia-filters" aria-label="Filtros de búsqueda">
+        <h2>Filtrar apartamentos</h2>
+        <div class="vivantia-field"><label for="vivantia-op">Tipo de operación</label>
+          <select id="vivantia-op"><option value="">Arriendo y venta</option><option value="arriendo">Arriendo</option><option value="venta">Venta</option></select></div>
+        <div class="vivantia-field"><label for="vivantia-loc">Ubicación (municipio, barrio o sector)</label>
+          <select id="vivantia-loc"><option value="">Todo Soacha</option><option value="ciudad-verde">Ciudad Verde</option><option value="san-mateo">San Mateo</option><option value="compartir">Compartir</option><option value="terreros">Terreros</option></select></div>
+        <div class="vivantia-two">
+          <div class="vivantia-field"><label for="vivantia-min">Precio mínimo</label>
+            <select id="vivantia-min"><option value="">Sin mínimo</option><option value="1">$500.000</option><option value="2">$1.000.000</option><option value="3">$2.000.000</option><option value="4">$100.000.000</option><option value="5">$200.000.000</option><option value="6">$300.000.000</option></select></div>
+          <div class="vivantia-field"><label for="vivantia-max">Precio máximo</label>
+            <select id="vivantia-max"><option value="">Sin máximo</option><option value="1">$500.000</option><option value="2">$1.000.000</option><option value="3">$2.000.000</option><option value="4">$100.000.000</option><option value="5">$200.000.000</option><option value="6">$300.000.000</option></select></div>
+        </div>
+        <div class="vivantia-field"><label for="vivantia-rooms">Número de habitaciones</label>
+          <select id="vivantia-rooms"><option value="">Cualquiera</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select></div>
+        <button class="vivantia-btn vivantia-btn--line" type="reset">Limpiar filtros</button>
+      </aside>
+
+      <!-- ========== CATÁLOGO ========== -->
+      <div class="vivantia-results">
+        <div class="vivantia-grid">
+          <!-- Mensaje cuando no hay resultados (se ve solo si ninguna tarjeta cumple los filtros) -->
+          <div class="vivantia-empty" role="status">
+            <div class="vivantia-ico">🔍</div>
+            <h3>No hay apartamentos disponibles con estos filtros</h3>
+            <p>Prueba cambiando la ubicación, el rango de precio o el número de habitaciones, o quita algunos filtros.</p>
+            <button class="vivantia-btn" type="reset">Limpiar filtros</button>
+          </div>
+
+      <article class="vivantia-apt" data-op="arriendo" data-loc="ciudad-verde" data-t="2" data-r="3">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-1.jpg')">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento luminoso con balcón</h3>
+          <div class="vivantia-price">$1.200.000 <small>/ mes</small></div>
+          <p>📍 Ciudad Verde, Soacha</p>
+          <p>🛏️ 3 habitaciones</p>
+          <p>🏷️ Arriendo</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-1">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="arriendo" data-loc="san-mateo" data-t="1" data-r="2">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-2.jpg')">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento cómodo cerca al parque</h3>
+          <div class="vivantia-price">$850.000 <small>/ mes</small></div>
+          <p>📍 San Mateo, Soacha</p>
+          <p>🛏️ 2 habitaciones</p>
+          <p>🏷️ Arriendo</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-2">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="arriendo" data-loc="compartir" data-t="0" data-r="1">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-3.jpg')">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartaestudio práctico y moderno</h3>
+          <div class="vivantia-price">$450.000 <small>/ mes</small></div>
+          <p>📍 Compartir, Soacha</p>
+          <p>🛏️ 1 habitación</p>
+          <p>🏷️ Arriendo</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-3">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="arriendo" data-loc="terreros" data-t="2" data-r="4">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-4.jpg')">
+          <span class="vivantia-tag">ARRIENDO</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento amplio para familia</h3>
+          <div class="vivantia-price">$1.600.000 <small>/ mes</small></div>
+          <p>📍 Terreros, Soacha</p>
+          <p>🛏️ 4 habitaciones</p>
+          <p>🏷️ Arriendo</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-4">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="venta" data-loc="ciudad-verde" data-t="5" data-r="3">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-5.jpg')">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento en conjunto cerrado</h3>
+          <div class="vivantia-price">$230.000.000</div>
+          <p>📍 Ciudad Verde, Soacha</p>
+          <p>🛏️ 3 habitaciones</p>
+          <p>🏷️ Venta</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-5">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="venta" data-loc="san-mateo" data-t="4" data-r="2">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-6.jpg')">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento remodelado en piso alto</h3>
+          <div class="vivantia-price">$175.000.000</div>
+          <p>📍 San Mateo, Soacha</p>
+          <p>🛏️ 2 habitaciones</p>
+          <p>🏷️ Venta</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-6">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="venta" data-loc="compartir" data-t="6" data-r="4">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-7.jpg')">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento duplex con terraza</h3>
+          <div class="vivantia-price">$310.000.000</div>
+          <p>📍 Compartir, Soacha</p>
+          <p>🛏️ 4 habitaciones</p>
+          <p>🏷️ Venta</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-7">Ver apartamento</a>
+        </div>
+      </article>
+      <article class="vivantia-apt" data-op="venta" data-loc="terreros" data-t="4" data-r="3">
+        <div class="vivantia-apt-img" style="--img:url('https://REEMPLAZAR-FOTO-8.jpg')">
+          <span class="vivantia-tag vivantia-tag--venta">VENTA</span>
+          <label class="vivantia-fav" title="Guardar"><input type="checkbox" aria-label="Guardar apartamento"><span>♥</span></label>
+          <em class="vivantia-demo">Ejemplo de demostración</em>
+        </div>
+        <div class="vivantia-apt-body">
+          <h3>Apartamento listo para estrenar</h3>
+          <div class="vivantia-price">$140.000.000</div>
+          <p>📍 Terreros, Soacha</p>
+          <p>🛏️ 3 habitaciones</p>
+          <p>🏷️ Venta</p>
+          <a class="vivantia-btn vivantia-btn--dark" href="detalle.html#apto-8">Ver apartamento</a>
+        </div>
+      </article>
+        </div>
+        <p class="vivantia-countline">Apartamentos encontrados: <span class="vivantia-num"></span></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ========== LLAMADO A LA ACCIÓN ========== -->
+<section class="vivantia-cta">
+  <div class="vivantia-container">
+    <h2>¿Tienes un apartamento disponible?</h2>
+    <p>Publica tu inmueble y permite que más personas lo encuentren fácilmente.</p>
+    <a class="vivantia-btn" href="publicar.html">Publicar Inmueble</a>
+  </div>
+</section>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="vivantia-footer">
+  <div class="vivantia-container">
+    <div class="vivantia-footer-brand">VIVANTIA</div>
+    <div class="vivantia-footer-grid">
+      <div><p>Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.</p></div>
+      <div><h4>Más información</h4><ul><li><a href="https://wa.me/573103274017" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:vivantiatuhogar@gmail.com">Correo electrónico</a></li><li><a href="#">Instagram</a></li></ul></div>
+      <div><h4>Derechos</h4><p>© 2026 Vivantia. Todos los derechos reservados</p></div>
+    </div>
+  </div>
+</footer>
+
+</div>
+<!-- ============ FIN ============ -->
+
+</body>
+</html>

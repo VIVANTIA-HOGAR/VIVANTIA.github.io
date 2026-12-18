@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sobre nosotros | Vivantia</title>
+<meta name="description" content="Conoce quiénes somos, qué es Vivantia, nuestra historia, misión, visión, valores y propuesta de valor.">
+<style>
+.vivantia-wrap{--v-navy:#0F172A;--v-night:#0A1020;--v-soft:#F8FAFC;--v-accent:#10B981;--v-lamp:#FBBF24;--v-text:#334155;--v-line:#E2E8F0;
+font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--v-text);line-height:1.65;background:#fff;box-sizing:border-box;overflow-x:clip;font-size:16px;position:relative}
+.vivantia-wrap *,.vivantia-wrap *::before,.vivantia-wrap *::after{box-sizing:border-box}
+.vivantia-wrap a{text-decoration:none;color:inherit}
+.vivantia-wrap h1,.vivantia-wrap h2,.vivantia-wrap h3{font-family:Georgia,"Times New Roman",serif;color:var(--v-navy);line-height:1.2;margin:0 0 .6rem;font-weight:700}
+.vivantia-wrap p{margin:0 0 1rem}
+.vivantia-wrap ul{margin:0;padding:0;list-style:none}
+.vivantia-container{max-width:1080px;margin:0 auto;padding:0 20px}
+html{scroll-behavior:smooth}body{margin:0;background:#fff}
+.vivantia-topbar{position:sticky;top:0;z-index:60;background:#0A1020;border-bottom:1px solid #1E2A4A;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px}
+.vivantia-topbar .vivantia-brand{font-family:Georgia,serif;font-weight:700;font-size:1.25rem;letter-spacing:.1em;color:#fff;display:flex;align-items:center;gap:9px}
+.vivantia-topbar .vivantia-brand::before{content:"";width:38px;height:27px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAABdCAYAAABkdc5AAAAJ5ElEQVR42u2de6xcVRWHf2vu3D5spVhanrahvBIwGDRUSVFjiaChEJWEmtYSxEe0QSrYFFHRSBAfTcBG1EQblCBq/7CKj0YJFixiUOuDR1Jaoak0tKJQilLsbe/MfP4x+9B9d2d657HPnTP37pVMOnc6s885e/3Ot9dae/YeaQIZYMCAez4VuB54FNgPvAz8GbgGKLv3lAFTsnEphgHv+UJgM83tQeDNjT6bbHxRYQawxnN8Bah5f1fdA2AY+CIwNRNFosX4osIiYJtzds1zfCPz/+9RYGGiRX8LoeRRYRawNqBCK1ZzlMhsDTAj0aK/qbAYeLrBcNCOVb1hZStwcaJF/1Ch5J7PBX7UARWOZD4tvgMcm2hRXDGUvecfBP7VJRVaocU/gMsTLYpHBXPPTwPuiUyFZua3/X3gpJBSycY+lfSpcDWwp0kqmZf59NkFXNGIWMnGNmg8G7hvjKjQCi1+AsxLtBhjKrhAbhXwUgQq1NznY7QB8Dzw0USLsaPCfOChSFSojFKU6qa9XwOv88ScaBGJClmBaTJwE3AwIhVw7d0I3OK1F6vtfcBKLx1OKWokKrwd+EsOVHgQONc7ztuCSa9YtNgUHCelqB1S4SjgtqA4FOPO/a+7c7OUtezFJxmJhiIfcwj4PDDZO2aiRRtUuBjY0uJkVDt3673AWaH4msQqv8+BSn8E3pJo0ToVZrvScKOScbfR/9WjRf/BuQwCn46czWTXtBp4dYotjkyFy4EdOVDhp8Ap7UT8/ntcvWNjJFr41/Q4cFGihQ6bjDoJuDtih2ed/k/gA512eFD7MGAF8GKkiqhPvm8AR09YWgRl52Wu9BtjMsrv5B8Cc2JUDYM5kzOAX0YUbyaqvwOXTChaBFQ4BVifAxWezmsWcpRZ1Vi0+B5w/LgvfweduTziZJTfmWuB2Xmit8H3LtblIOpdwNJxSYsAt2e5km5s3G4FFo1lBwYCXwrszGHYWwfMHRe0CNK3kisExU7fasCtvUrfAlocB9wRUezZ558FPtTXtAhSyXNd6TZ2geevRfk2dHC97wGezCF1/hlwRl9NlgVUmAJ8wSsBx6LCgSKulwiufaZLJWOX3PcCn/CHrcKmqMFd8tZgkigWFX4HvKnI+Az64ULgsRz64TfA2YXsh+DOmAZ8xQuMYt0Z+4BPBV+QsT4h5TTgq8GKsFh9cn2hptZHuRtijZ33BXdD30TaQf+cnxM1H+r51Poo42U3F+rfAS+G4+U4yLYm5RRXHQRu7klcFaj+vcD2nCLq0/sqom6v394I/DYHWozdOtQg5z4BuDPiFLU/GXVVv1OhjcmylcB/ItHC98Ftua5DDdS9DNgdqSpXCSajJsSClzGq3j4RvXobUGEe8ONIVAgnoxaPVyoUYH7n21Hmd4KT/QjwnHeysahwB3Ccd7IT7qvqAS1OJ95yRP+m2w5c1hEtghM8E9iQA862AZeOy9m8OMPyVW4OI8YN6NPirpaH5SDgKQGfzCngWTOhvx3U+hA9B/hBTlPrVxzxZgzUeQ7wQA4p0WPAOxIV2qZFjE1PGvljPXDyYam9R4VB4DPUt+eLSYVh4EvAtESFtlPUjBazXHAYu/i3h5HrUAeyJ+e59QKxqfAnYEGiQjRaLHJfBspjrcqZ2UFud1PKMSde/udoM5ioEL38PcMVnmqRffYC8Fl5gctQJLXdD7y+SJNRrkO7fhSMFhcAj0SaTMx8f3vWWes9tVU7VNhe4Fq/jpGokDstprn4rNMV8VUv1vuuJGXKnyRpraQsHalIKkky9xhxTu5Rk5QVrzZIWmlm21x7Zma1Xt9NZlYFLpT0OUlVd02dWE3SgKSbzGxj1nYRrs89XyDpVknntei/mvs38983Ja14RXHeQT7sfXs4nHxqtPbgGWB5EcvOXvZ0JfFsWZGCYw5fh7rKWyvSiv+eApb4w2qjFGcmcC31lc8vNeiUfcDDwHXArMPy2OIJYqlD6QEObR3U7iP77PuKmC0xch3qCcAN1Hf239/Af3tdnWk5cFRYnbZmGHJ/z5V0qqRZDjN7Je0wsx3NPlMkQZhZBXi/pLvdkNGpI7PPLjGzdUW8ZufQUuC/UyXNk3S0e+nfkrab2a5m/huBeDfmmrv4qpntlLTzCHdgtYhimIhmZkh6xX9mVjGz7ZK2NxHPQCP/lZs0XPFQdFhQYmY1M6skNxRWGJUsuG/gv5rv49DKozReS13c18Kg3c+1nBU0CxqTaAoXO3Xlp3IbikuO7w8ydOWncouqm+SiVV99Jmm/n3EkKwQhTpb0qmC4wGWHB7oSBFByijtR0sOSpgdVrs2SFiQ3FCPtdHHDnZLOlzTsbuCSpCFJ8yVt83za3ZChenl70FNcVvJOViyb5Pxa8ojecnDZjiAyMmSPknstWbEs81PNG9preQgizGkb5bjJChBXNnm0ZGmH9mRJEMmSIJIlQSRLgkiWBJEsCSJZEkSyJIhkSRDJkiCSJUEkS4JIlgSRLAkiWRJEsiSIZEkQyZIgkiVBJEsWQRBp26C+MGIJImtoSI1XC8+UNDkJo8fedot03K5/M93Lvj8qzoejiqNVQuyR9LzXYHawOZLmeUvPk/XGsu2A5qq+5DIUxAuqbxbSHSGc6kpmNizpiUAQFdVXcl3qlpCleKSHQ7/zwSWO2BWNXKCz1cz2O192TYjsPZuavP4xt21xbSL+vEEBhotS/R+mSvq4Dq2q84eHTa36uxUHZir7uaQD7jPZQasOUV92C0hLSRRjGzuovn1QVdItkk5z/sp8NKD6ot97Al82tVGX8plZzaHmSWCDpMscksrugFVJ1wDPmNlqd6JljVxf2Mtx1fJos8dBdLbBWEXSsPv1wus0cmO1bG/Ne81sy2irvttVYrYX4hvczqfhjqnZ7rffyn7OpyAoFbAk4obui4uUUQHHAF9v8AM1Ne+HV+b7PuyaEI4SVbd93d+Ar0la5VA06A09NUnLJb0buEvSLyQ9JWmfOtjrKIKVgWFJUyK2ORmY4tqu9ogM01XfKnKRpCslvdYbJvw0c1DSGjPb3M42itaGGs0dtCxpow5tSjHovS3cC3KvE0QvCzLTJB0Tqb09kl7ucYo9XdJrjtDnmU/+IGmhpIOq7xxIVEFkGHYxxfGSfiXpHHcCZa8tvJNMtYn8hB72MR4ZHpf0LjPb7e0so+iCCEQxW/UdYi/yMBWKoKOt8SLiNauZWERH0GMxWIM+rnrD/wOSlprZs50Ekh11lCeKkqQbJd0gaWqQ2qTqZb6EICgdDElaLelmt6VzR1lFxw7zUeR+nmeFS0mPTf4aU3vO1RnWmNmW0DdjJgg/0PR+t2GOpHdKusDFFyeqvkVeIkU8MuyXtFvSI5Lud3WGnV5qWetUDJL0f45dahDN6VaLAAAAAElFTkSuQmCC) center/contain no-repeat;filter:drop-shadow(0 0 6px rgba(16,185,129,.55))}
+.vivantia-topbar nav{display:flex;gap:18px;font-size:.92rem;font-weight:700}
+.vivantia-topbar nav a{color:#CBD5E1;padding:4px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.vivantia-topbar nav a:hover,.vivantia-topbar nav a[aria-current]{color:#fff;border-color:#10B981}
+@media (max-width:480px){.vivantia-topbar nav{gap:12px;font-size:.82rem}.vivantia-topbar .vivantia-brand{font-size:1.05rem}.vivantia-topbar nav a:first-child{display:none}}
+
+.vivantia-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:1rem;background:var(--v-accent);color:var(--v-navy)!important;border:2px solid var(--v-accent);font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,color .25s;z-index:0;text-align:center}
+.vivantia-btn::before{content:"";position:absolute;inset:0;background:var(--v-navy);transform:translateY(101%);transition:transform .3s;z-index:-1}
+.vivantia-btn:hover,.vivantia-btn:focus-visible{color:#fff!important;transform:translateY(-3px);box-shadow:0 10px 22px rgba(16,185,129,.35)}
+.vivantia-btn:hover::before,.vivantia-btn:focus-visible::before{transform:translateY(0)}
+.vivantia-btn--ghost{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.7)}
+.vivantia-btn--ghost::before{background:var(--v-accent)}
+.vivantia-btn--ghost:hover{color:var(--v-navy)!important;border-color:var(--v-accent)}
+
+/* Encabezado */
+.vivantia-hero{background:linear-gradient(180deg,rgba(10,16,32,.86),rgba(10,16,32,.97)),url("img/portada.jpg") center/cover,var(--v-night);color:#fff;padding:56px 0 0}
+.vivantia-hero h1{color:#fff;font-size:clamp(2.4rem,9vw,4.2rem)}
+.vivantia-hero p{color:#CBD5E1;font-size:1.1rem;max-width:600px}
+.vivantia-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.vivantia-chips a{padding:8px 16px;border-radius:999px;border:1px solid #2C3D6B;color:#E2E8F0;font-size:.88rem;font-weight:700;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.vivantia-chips a:hover{background:var(--v-accent);border-color:var(--v-accent);color:var(--v-navy);transform:translateY(-3px)}
+.vivantia-skyline{display:flex;gap:10px;margin-top:34px;padding:0 20px;justify-content:center}
+.vivantia-skyline i{--d:1;display:block;flex:0 0 26px;height:34px;background:#1A2748;border:3px solid #2C3D6B;border-bottom:0;border-radius:4px 4px 0 0;animation:vivantia-on 14s calc(var(--d)*1s) infinite backwards}
+.vivantia-skyline i:nth-child(2n){--d:4}.vivantia-skyline i:nth-child(3n){--d:7}.vivantia-skyline i:nth-child(5n){--d:10}.vivantia-skyline i:nth-child(7n){--d:2}
+@keyframes vivantia-on{0%{background:#1A2748}4%,82%{background:linear-gradient(#FEF3C7,#FBBF24);box-shadow:0 0 14px rgba(251,191,36,.55)}88%,100%{background:#1A2748;box-shadow:none}}
+
+.vivantia-section{padding:60px 0;scroll-margin-top:56px}
+.vivantia-section--soft{background:var(--v-soft)}
+.vivantia-title{font-size:clamp(1.6rem,5vw,2.3rem);padding-left:16px;border-left:6px solid var(--v-accent);margin-bottom:24px}
+.vivantia-lead{font-size:1.08rem;max-width:760px}
+
+/* Quiénes somos / Qué es */
+.vivantia-two{display:grid;grid-template-columns:1fr;gap:22px}
+.vivantia-card{background:#fff;border:1px solid var(--v-line);border-radius:22px;padding:30px 26px;box-shadow:0 8px 24px rgba(15,23,42,.07);transition:transform .3s,box-shadow .3s,border-color .3s}
+.vivantia-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(15,23,42,.14);border-color:var(--v-accent)}
+.vivantia-card h2{font-size:1.5rem}
+.vivantia-card--dark{background:var(--v-navy);color:#CBD5E1;border-color:var(--v-navy)}
+.vivantia-card--dark h2{color:#fff}
+.vivantia-card p:last-child{margin-bottom:0}
+
+/* Historia: línea de tiempo */
+.vivantia-timeline{position:relative;margin-left:14px;padding-left:34px;border-left:3px solid var(--v-line)}
+.vivantia-tl{position:relative;background:#fff;border:1px solid var(--v-line);border-radius:18px;padding:20px 22px;margin-bottom:18px;transition:transform .25s,background .25s,color .25s}
+.vivantia-tl::before{content:"";position:absolute;left:-47px;top:24px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--v-accent);transition:background .25s}
+.vivantia-tl h3{font-size:1.15rem}
+.vivantia-tl p{margin:0}
+.vivantia-tl:hover{transform:translateX(8px);background:var(--v-navy);color:#CBD5E1}
+.vivantia-tl:hover h3{color:#fff}
+.vivantia-tl:hover::before{background:var(--v-accent)}
+
+/* Misión y visión */
+.vivantia-mv{display:grid;grid-template-columns:1fr;gap:22px}
+.vivantia-mv .vivantia-card{padding:36px 28px}
+.vivantia-ico{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:var(--v-accent);font-size:1.7rem;margin-bottom:14px}
+
+/* Valores */
+.vivantia-values{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vivantia-value{background:#fff;border:1px solid var(--v-line);border-radius:18px;padding:22px 16px;text-align:center;transition:transform .3s,background .3s,color .3s}
+.vivantia-value span{display:block;font-size:2rem;margin-bottom:6px;transition:transform .4s}
+.vivantia-value h3{font-size:1.05rem;margin-bottom:.3rem;transition:color .3s}
+.vivantia-value p{margin:0;font-size:.88rem}
+.vivantia-value:hover{transform:translateY(-6px);background:var(--v-navy);color:#CBD5E1}
+.vivantia-value:hover h3{color:#fff}
+.vivantia-value:hover span{transform:scale(1.25) rotate(-6deg)}
+
+/* Propuesta de valor */
+.vivantia-prop{background:var(--v-navy);color:#CBD5E1;border-radius:26px;padding:34px 24px;position:relative;overflow:hidden}
+.vivantia-prop::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,.35),transparent 70%);pointer-events:none}
+.vivantia-prop h2{color:#fff;font-size:clamp(1.5rem,5vw,2.2rem)}
+.vivantia-prop ul{margin:18px 0 26px;position:relative;z-index:1}
+.vivantia-prop li{padding:10px 0 10px 8px;border-bottom:1px solid rgba(255,255,255,.1);transition:padding-left .25s,color .25s}
+.vivantia-prop li:hover{padding-left:18px;color:#fff}
+.vivantia-prop li:last-child{border-bottom:0}
+.vivantia-prop-actions{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+
+/* Contacto */
+.vivantia-contact{display:grid;grid-template-columns:1fr;gap:14px;max-width:760px}
+.vivantia-contact a{display:block;background:#fff;border:2px solid var(--v-line);border-radius:16px;padding:18px 20px;font-weight:700;color:var(--v-navy);transition:border-color .2s,transform .2s,box-shadow .2s;word-break:break-word}
+.vivantia-contact a small{display:block;font-weight:400;color:#64748B}
+.vivantia-contact a:hover{border-color:var(--v-accent);transform:translateY(-4px);box-shadow:0 12px 26px rgba(15,23,42,.1)}
+
+.vivantia-footer{background:var(--v-night);color:#CBD5E1;padding:44px 0 26px}
+.vivantia-footer-brand{font-family:Georgia,serif;font-size:clamp(2.6rem,14vw,5.5rem);font-weight:700;letter-spacing:.04em;line-height:1;color:transparent;-webkit-text-stroke:2px #243455;margin-bottom:22px;transition:-webkit-text-stroke-color .4s}
+.vivantia-footer-brand:hover{-webkit-text-stroke-color:var(--v-accent)}
+.vivantia-footer-grid{display:grid;grid-template-columns:1fr;gap:22px}
+.vivantia-footer h4{color:#fff;margin:0 0 .5rem;font-size:1rem}
+.vivantia-footer li{padding:4px 0}
+.vivantia-footer li a{display:inline-block;transition:color .2s,transform .2s}
+.vivantia-footer li a:hover{color:var(--v-accent);transform:translateX(6px)}
+.vivantia-footer p{margin:0 0 .5rem}
+
+/* Aparición al hacer scroll (navegadores compatibles) */
+@supports (animation-timeline:view()){
+.vivantia-reveal{animation:vivantia-rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+@keyframes vivantia-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.vivantia-wrap *{animation:none!important;transition:none!important}}
+@media (max-width:599px){.vivantia-prop-actions .vivantia-btn{width:100%}}
+@media (min-width:760px){
+.vivantia-two,.vivantia-mv{grid-template-columns:1fr 1fr}
+.vivantia-values{grid-template-columns:repeat(3,1fr);gap:18px}
+.vivantia-contact{grid-template-columns:1fr 1fr}
+.vivantia-section{padding:80px 0}
+.vivantia-prop{padding:50px 46px}
+.vivantia-footer-grid{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<!-- ============ VIVANTIA · PÁGINA 5: SOBRE NOSOTROS ============ -->
+<div class="vivantia-wrap">
+
+<div class="vivantia-topbar">
+  <a class="vivantia-brand" href="index.html">VIVANTIA</a>
+  <nav aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="apartamentos.html">Apartamentos</a><a href="publicar.html">Publicar</a><a href="sobre-nosotros.html" aria-current="page">Nosotros</a><a href="contacto.html">Contacto</a></nav>
+</div>
+
+<main>
+<!-- ========== ENCABEZADO ========== -->
+<header class="vivantia-hero">
+  <div class="vivantia-container">
+    <h1>Sobre nosotros</h1>
+    <p>Conoce quiénes somos y cómo queremos cambiar la forma de encontrar vivienda.</p>
+    <nav class="vivantia-chips" aria-label="Secciones de esta página">
+      <a href="#quienes">Quiénes somos</a><a href="#que-es">Qué es Vivantia</a><a href="#historia">Historia</a><a href="#mision">Misión</a><a href="#vision">Visión</a><a href="#valores">Valores</a><a href="#propuesta">Propuesta de valor</a>
+    </nav>
+  </div>
+  <div class="vivantia-skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<!-- ========== ¿QUIÉNES SOMOS? / ¿QUÉ ES VIVANTIA? ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container vivantia-two">
+    <article class="vivantia-card vivantia-reveal" id="quienes" style="scroll-margin-top:70px">
+      <h2>¿Quiénes somos?</h2>
+      <p>Somos un equipo colombiano que cree que buscar o publicar un apartamento debería ser una experiencia sencilla, clara y cercana. Empezamos en Soacha, Cundinamarca, trabajando de la mano con propietarios y conjuntos residenciales.</p>
+      <p>Nos mueve conectar a las personas con oportunidades de vivienda de manera rápida y confiable.</p>
+    </article>
+    <article class="vivantia-card vivantia-card--dark vivantia-reveal" id="que-es" style="scroll-margin-top:70px">
+      <h2>¿Qué es Vivantia?</h2>
+      <p>Vivantia es una plataforma digital que conecta a propietarios de apartamentos con personas interesadas en comprar o arrendar inmuebles. A través de nuestra página web y códigos QR ubicados en conjuntos residenciales, facilitamos la búsqueda de vivienda y el contacto directo entre las partes, sin intermediarios en la publicación.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========== NUESTRA HISTORIA ========== -->
+<section class="vivantia-section vivantia-section--soft" id="historia">
+  <div class="vivantia-container">
+    <h2 class="vivantia-title">Nuestra historia</h2>
+    <p class="vivantia-lead">Vivantia nació de una idea sencilla: poner la búsqueda de apartamento justo donde viven las personas.</p>
+    <div class="vivantia-timeline">
+      <div class="vivantia-tl vivantia-reveal"><h3>La idea</h3><p>Imaginamos un cartel con un código QR en la entrada de cada conjunto residencial, para que cualquiera pueda ver los apartamentos disponibles sin necesidad de ingresar a preguntar.</p></div>
+      <div class="vivantia-tl vivantia-reveal"><h3>El primer paso: Soacha</h3><p>Decidimos empezar en Soacha, trabajando con entre 2 y 3 conjuntos residenciales y reuniendo los primeros apartamentos antes del lanzamiento.</p></div>
+      <div class="vivantia-tl vivantia-reveal"><h3>Hoy</h3><p>Estamos incorporando los primeros apartamentos a la plataforma y vinculando a los primeros propietarios, con la meta de ofrecer cada vez más opciones de vivienda.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NUESTRA MISIÓN / NUESTRA VISIÓN ========== -->
+<section class="vivantia-section">
+  <div class="vivantia-container vivantia-mv">
+    <article class="vivantia-card vivantia-reveal" id="mision" style="scroll-margin-top:70px">
+      <div class="vivantia-ico" aria-hidden="true">🎯</div>
+      <h2>Nuestra misión</h2>
+      <p>Conectar personas con oportunidades de vivienda de manera rápida, clara y confiable, ofreciendo a propietarios e interesados herramientas digitales accesibles para publicar y encontrar apartamentos.</p>
+    </article>
+    <article class="vivantia-card vivantia-card--dark vivantia-reveal" id="vision" style="scroll-margin-top:70px">
+      <div class="vivantia-ico" aria-hidden="true">🔭</div>
+      <h2>Nuestra visión</h2>
+      <p>Ser la plataforma de referencia para encontrar y publicar apartamentos en los conjuntos residenciales de Colombia, empezando por Soacha y creciendo de forma gradual hacia nuevas zonas.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ========== NUESTROS VALORES ========== -->
+<section class="vivantia-section vivantia-section--soft" id="valores">
+  <div class="vivantia-container">
+    <h2 class="vivantia-title">Nuestros valores</h2>
+    <div class="vivantia-values">
+      <div class="vivantia-value vivantia-reveal"><span aria-hidden="true">🤝</span><h3>Confianza</h3><p>Información clara y trato directo entre las personas.</p></div>
+      <div class="vivantia-value vivantia-reveal"><span aria-hidden="true">🔎</span><h3>Transparencia</h3><p>Precios claros y sin comisiones ocultas.</p></div>
+      <div class="vivantia-value vivantia-reveal"><span aria-hidden="true">✨</span><h3>Simplicidad</h3><p>Procesos fáciles, rápidos y sin complicaciones.</p></div>
+      <div class="vivantia-value vivantia-reveal"><span aria-hidden="true">💬</span><h3>Cercanía</h3><p>Contacto directo con el propietario por WhatsApp.</p></div>
+      <div class="vivantia-value vivantia-reveal"><span aria-hidden="true">📱</span><h3>Accesibilidad</h3><p>Herramientas digitales al alcance de todos, desde cualquier dispositivo.</p></div>
+      <div class="vivantia-value vivantia-reveal"><span aria-hidden="true">🏘️</span><h3>Compromiso con la comunidad</h3><p>Trabajamos junto a los conjuntos residenciales.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NUESTRA PROPUESTA DE VALOR ========== -->
+<section class="vivantia-section" id="propuesta">
+  <div class="vivantia-container">
+    <div class="vivantia-prop vivantia-reveal">
+      <h2>Nuestra propuesta de valor</h2>
+      <p>Hacemos que publicar y encontrar un apartamento sea más rápido, más claro y más cercano.</p>
+      <ul>
+        <li>✅ Contacto directo entre propietario e interesado, por WhatsApp.</li>
+        <li>✅ Publicación económica: $20.000 COP durante 30 días.</li>
+        <li>✅ Extensión gratuita de 7 días si no se vende o arrienda.</li>
+        <li>✅ Sin comisiones por la venta o el arriendo.</li>
+        <li>✅ Acceso desde la web y desde códigos QR en conjuntos residenciales.</li>
+        <li>✅ Sin intermediarios en la publicación.</li>
+      </ul>
+      <div class="vivantia-prop-actions">
+        <a class="vivantia-btn" href="publicar.html">Publicar Inmueble</a>
+        <a class="vivantia-btn vivantia-btn--ghost" href="apartamentos.html">Ver Apartamentos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACTO ========== -->
+<section class="vivantia-section vivantia-section--soft">
+  <div class="vivantia-container">
+    <h2 class="vivantia-title">Hablemos</h2>
+    <div class="vivantia-contact">
+      <a href="https://wa.me/573103274017" target="_blank" rel="noopener">💬 WhatsApp<small>310 327 4017</small></a>
+      <a href="mailto:vivantiatuhogar@gmail.com">✉️ Correo electrónico<small>vivantiatuhogar@gmail.com</small></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="vivantia-footer">
+  <div class="vivantia-container">
+    <div class="vivantia-footer-brand">VIVANTIA</div>
+    <div class="vivantia-footer-grid">
+      <div><p>Encuentra y publica apartamentos en arriendo o venta de forma simple y segura.</p></div>
+      <div><h4>Más información</h4><ul><li><a href="https://wa.me/573103274017" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:vivantiatuhogar@gmail.com">Correo electrónico</a></li><li><a href="#">Instagram</a></li></ul></div>
+      <div><h4>Derechos</h4><p>© 2026 Vivantia. Todos los derechos reservados</p></div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
